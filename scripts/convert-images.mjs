@@ -54,6 +54,17 @@ let total = 0;
  */
 const manifest = {};
 
+// Start from the manifest already on disk. Staged sources (the HEIC copies in
+// particular) live in temp folders that get cleared, and a missing source
+// should keep the WebP that already ships rather than fail the whole run.
+const { readFileSync, existsSync } = await import('node:fs');
+const previous = (() => {
+  try {
+    const src = readFileSync('src/data/media.ts', 'utf8');
+    return JSON.parse(src.slice(src.indexOf('{'), src.lastIndexOf('}') + 1));
+  } catch { return {}; }
+})();
+
 /**
  * Finds a file by a distinctive fragment of its name.
  *
@@ -68,21 +79,66 @@ function findIn(dir, fragment) {
 }
 
 // Kairuu product screens, matched by capture time.
-const KAIRUU = [
-  ['9.23.16', 'kairuu-landing'],
-  ['9.23.25', 'kairuu-signin'],
-  ['9.25.40', 'kairuu-upload'],
-  ['9.25.52', 'kairuu-library'],
-  ['9.26.00', 'kairuu-resource'],
-].map(([frag, name]) => [findIn('Case Study Images/Kairuu', frag), name]);
+// The improved prototype after usability testing (sway-cactus), captured at the
+// same 1470x785 @2x as the originals so before and after line up exactly.
+const KAIRUU_FINAL = [
+  'landing', 'signin', 'dashboard', 'upload', 'sorted', 'documents',
+  'create-type', 'create-files', 'create-settings', 'create-review',
+  'library', 'resource', 'quiz', 'flashcards', 'video',
+]
+  .map((n) => [`${ROOT}/Case Study Images/Kairuu/final-site/${n}.png`, `kairuu-${n}`]);
+
+// Before/after pairs for each usability fix: first version (azul-mount) vs the
+// improved one (sway-cactus), both captured at 1470x785 @2x.
+const KAIRUU_FIXES = ['meaning', 'options', 'preview', 'upload', 'edit']
+  .flatMap((k) => ['before', 'after'].map((side) =>
+    [`${ROOT}/Case Study Images/Kairuu/fixes/${side}-${k}.png`, `kairuu-fix-${k}-${side}`]));
+
+// Images that came with the reworked Kairuu case study document.
+const KAIRUU_DOC = [
+  ['persona-teacher.png',  'kairuu-persona-teacher'],
+  ['persona-tutor.png',    'kairuu-persona-tutor'],
+  ['persona-students.png', 'kairuu-persona-students'],
+  ['user-flow.png',        'kairuu-flow'],
+].map(([file, name]) => [`${ROOT}/Case Study Images/Kairuu/from-doc/${file}`, name]);
+
+// Competitor screens exported from the "Mari" Figma file (02 — Competitive
+// Analysis). Account emails are blurred in the saved PNGs.
+const KAIRUU_FIGMA = [
+  'competitor-formswrite', 'competitor-google-drive', 'competitor-notion',
+  'competitor-raindrop', 'competitor-thedrive',
+].map((f) => [`${ROOT}/Case Study Images/Kairuu/from-figma/${f}.png`, `kairuu-${f}`]);
+
+// Gray wireframes of the first prototype, exported from the Figma file "Kairuu
+// wireframes (first prototype)", page "Wireframes: simplified".
+const KAIRUU_WIRES = [
+  ['03-dashboard', 'dashboard'], ['04-upload', 'upload'],
+  ['06-generate-format', 'generate'], ['08-library', 'library'], ['09-resource', 'resource'],
+].map(([f, n]) => [`${ROOT}/Case Study Images/Kairuu/wireframes/simplified/${f}.png`, `kairuu-wire-${n}`]);
+
+// The research insights wall, built in FigJam ("Kairuu research insights wall").
+const KAIRUU_WALL = [[`${ROOT}/Case Study Images/Kairuu/insights-wall.png`, 'kairuu-insights-wall']];
 
 const ALL = [
   ...JOBS.map(([rel, name]) => [`${ROOT}/${rel}`, name]),
-  ...KAIRUU,
+  ...KAIRUU_FINAL,
+  ...KAIRUU_FIXES,
+  ...KAIRUU_WIRES,
+  ...KAIRUU_WALL,
+  ...KAIRUU_DOC,
+  ...KAIRUU_FIGMA,
   ...HEIC_JOBS,
 ];
 
 for (const [src, name] of ALL) {
+  if (!existsSync(src)) {
+    if (previous[name]) {
+      manifest[name] = previous[name];
+      console.log(`${name.padEnd(20)} source missing, keeping the shipped files`);
+      continue;
+    }
+    throw new Error(`missing source for ${name}: ${src}`);
+  }
   const meta = await sharp(src).metadata();
   const variants = [];
   // A small source is already soft; spending fewer bits on it just adds

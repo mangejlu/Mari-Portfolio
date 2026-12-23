@@ -16,7 +16,7 @@ import { PALETTE } from '../../lib/mural';
   <form class="signer" id="signer">
     <div class="signer__row">
       <fieldset class="signer__colours">
-        <legend class="visually-hidden">Pick your colour</legend>
+        <legend class="visually-hidden">Pick your color</legend>
         {PALETTE.map((c, i) => (
           <label class="swatch" style={`--swatch:${c.hex}`} data-cursor-excited>
             <input type="radio" name="colour" value={c.hex} checked={i === 0} />
@@ -46,7 +46,7 @@ import { PALETTE } from '../../lib/mural';
   <ul class="notes" id="notes" aria-live="polite" aria-label="Notes people have left"></ul>
 
   <p class="book__empty" id="gEmpty" hidden>
-    Nobody has signed yet. Yours would be the first colour on the wall.
+    Nobody has signed yet. Yours would be the first color on the wall.
   </p>
 </div>
 

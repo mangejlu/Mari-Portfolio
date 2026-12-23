@@ -1,0 +1,1415 @@
+---
+/**
+ * Kairuu, rebuilt from Mari's reworked case study doc.
+ *
+ * All copy lives in src/data/kairuu.ts and is taken from the doc as written.
+ * Where the doc asks for a visual that hasn't been supplied yet, the page
+ * shows a <Placeholder> naming what goes there. Search for it to find them.
+ */
+import { Font } from 'astro:assets';
+import { getEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Reveal from '../../components/Reveal.astro';
+import CaseRail from '../../components/case/CaseRail.astro';
+import Picture from '../../components/Picture.astro';
+import Placeholder from '../../components/case/Placeholder.astro';
+import { kairuu as k } from '../../data/kairuu';
+import { media, type MediaName } from '../../data/media';
+import scattered from '../../assets/kairuu/problem-scattered.svg?raw';
+import time from '../../assets/kairuu/problem-time.svg?raw';
+import updates from '../../assets/kairuu/problem-updates.svg?raw';
+
+/** Illustrations for the three challenges, drawn for this page. */
+const problemArt: Record<string, string> = { scattered, time, updates };
+
+/** Competitor screens from Figma, in the same order as k.competition.products. */
+/** Screens of the final prototype, in the order someone would use it. */
+const screens: { key: string; label: string }[] = [
+  { key: 'landing', label: 'Landing' },
+  { key: 'signin', label: 'Sign in' },
+  { key: 'dashboard', label: 'Dashboard' },
+  { key: 'upload', label: 'Upload' },
+  { key: 'sorted', label: 'Files sorted by subject' },
+  { key: 'documents', label: 'Documents' },
+  { key: 'create-type', label: 'Create: what to make' },
+  { key: 'create-files', label: 'Create: files' },
+  { key: 'create-settings', label: 'Create: settings' },
+  { key: 'create-review', label: 'Create: review' },
+  { key: 'library', label: 'Library' },
+  { key: 'resource', label: 'Lesson plan' },
+  { key: 'quiz', label: 'Quiz' },
+  { key: 'flashcards', label: 'Flashcards' },
+  { key: 'video', label: 'Video script' },
+];
+/** Gray wireframes of the first prototype. */
+const wires: { key: string; label: string }[] = [
+  { key: 'dashboard', label: 'Dashboard' },
+  { key: 'upload', label: 'Upload' },
+  { key: 'generate', label: 'Generate' },
+  { key: 'library', label: 'Library' },
+  { key: 'resource', label: 'Lesson plan' },
+];
+const wire = (key: string) => `kairuu-wire-${key}` as MediaName;
+const after = (key: string) => `kairuu-${key}` as MediaName;
+const fixShot = (key: string, side: 'before' | 'after') => `kairuu-fix-${key}-${side}` as MediaName;
+
+const compShots: MediaName[] = [
+  'kairuu-competitor-formswrite',
+  'kairuu-competitor-google-drive',
+  'kairuu-competitor-notion',
+  'kairuu-competitor-raindrop',
+  'kairuu-competitor-thedrive',
+];
+
+const entry = (await getEntry('work', 'kairuu'))!;
+const d = entry.data;
+const next = await getEntry('work', 'hawk');
+
+const sections = [
+  { id: 'overview', label: 'Overview' },
+  { id: 'problem', label: 'Problem' },
+  { id: 'research', label: 'Research' },
+  { id: 'insights', label: 'Insights' },
+  { id: 'competition', label: 'Competition' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'flow', label: 'Core flow' },
+  { id: 'visual', label: 'Visual design' },
+  { id: 'testing', label: 'Testing' },
+  { id: 'outcomes', label: 'Outcomes' },
+  { id: 'future', label: 'Next' },
+];
+
+const total = k.research.groups.reduce((n, g) => n + g.count, 0);
+const pct = (n: number) => Math.round((n / total) * 100);
+const people = k.research.groups.flatMap((g) => Array.from({ length: g.count }, () => g.key));
+
+const wallImg = media['kairuu-insights-wall'];
+const flow = media['kairuu-flow'];
+---
+
+<BaseLayout title={d.title} description={d.summary} chapter="work" aura={d.aura}>
+  <Font slot="head" cssVariable="--font-nunito" />
+
+  <article class="kr" style={`--accent:${d.accent};--kr-green:#38A169;--kr-teal:#6BAF92;--kr-indigo:#5A5FCF;--kr-blue:#2C5282`}>
+    <!-- ── hero ─────────────────────────────────────────────── -->
+    <header class="case__hero kr-hero">
+      <div class="shell kr-hero__grid">
+        <div class="on-aura on-aura--start">
+          <a class="kr-back" href="/work/" data-cursor="back" data-chapter="work">← chapter 01 · the work</a>
+          <p class="kr-eyebrow">{d.meta.client}</p>
+          <h1 class="kr-title">{d.title}</h1>
+          <p class="kr-tagline">An AI-assisted educational platform for organizing teaching materials and creating learning resources.</p>
+
+          <div class="kr-links">
+            <a class="kr-btn" href={k.links.prototype} target="_blank" rel="noopener noreferrer" data-cursor="try it">Try the prototype ↗</a>
+            {k.links.github ? (
+              <a class="kr-btn kr-btn--ghost" href={k.links.github} target="_blank" rel="noopener noreferrer" data-cursor="code">GitHub ↗</a>
+            ) : (
+              <span class="kr-btn kr-btn--ghost kr-btn--off" title="GitHub link coming soon" aria-disabled="true">GitHub · link coming</span>
+            )}
+          </div>
+        </div>
+
+        <!-- Three overlapping screens. They fan out under the pointer. -->
+        <div class="stack" id="krStack" aria-label="Kairuu screens: landing page, upload, and a generated lesson" role="img">
+          <div class="stack__card stack__card--3"><Picture name="kairuu-resource" alt="" sizes="(max-width: 900px) 70vw, 520px" eager /></div>
+          <div class="stack__card stack__card--2"><Picture name="kairuu-upload" alt="" sizes="(max-width: 900px) 70vw, 520px" eager /></div>
+          <div class="stack__card stack__card--1"><Picture name="kairuu-landing" alt="" sizes="(max-width: 900px) 70vw, 520px" eager /></div>
+        </div>
+      </div>
+    </header>
+
+    <div class="content-panel">
+      <CaseRail title={d.title} sections={sections} cta={{ label: 'Try the prototype', href: k.links.prototype }} />
+
+      <!-- ── overview ───────────────────────────────────────── -->
+      <section id="overview" class="shell case__section">
+        <div class="kr-two">
+          <div>
+            <Reveal><h2 class="h2">Overview</h2></Reveal>
+            <div class="prose">
+              {k.overview.map((p, i) => <Reveal delay={i * 50}><p>{p}</p></Reveal>)}
+            </div>
+          </div>
+          <Reveal>
+            <dl class="facts">
+              <div><dt>Role</dt><dd>{d.meta.role.join(' · ')}</dd></div>
+              <div><dt>Team</dt><dd>Five-person university startup team</dd></div>
+              <div><dt>Type</dt><dd>{d.meta.type}</dd></div>
+              <div><dt>Year</dt><dd>{d.meta.year}</dd></div>
+              <div><dt>Tools</dt><dd>{d.meta.tools.join(' · ')}</dd></div>
+            </dl>
+          </Reveal>
+        </div>
+
+        <Reveal>
+          <div class="challenge">
+            <p class="challenge__label">The challenge</p>
+            <p class="challenge__text">{k.challenge}</p>
+          </div>
+        </Reveal>
+      </section>
+
+      <!-- ── problem ────────────────────────────────────────── -->
+      <section id="problem" class="shell case__section">
+        <Reveal><h2 class="h2">Understanding the problem</h2><p class="h2-sub">{k.problem.heading}</p></Reveal>
+        <Reveal><p class="lead">{k.problem.intro}</p></Reveal>
+
+        <Reveal>
+          <div class="info">
+            <ol class="info__row">
+              {k.problem.challenges.map((c) => (
+                <li class="info__item">
+                  <div class={`info__art info__art--${c.art}`} set:html={problemArt[c.art]} />
+                  <div class="info__text">
+                    <h3 class="info__title">{c.title}</h3>
+                    <p class="info__body">{c.body}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <p class="info__close">
+              These challenges suggested an opportunity to explore how <strong class="info__a">organization</strong> and{' '}
+              <strong class="info__b">AI-assisted creation</strong> could work together.
+            </p>
+          </div>
+        </Reveal>
+      </section>
+
+      <!-- ── research ───────────────────────────────────────── -->
+      <section id="research" class="shell case__section">
+        <Reveal><h2 class="h2">Research</h2><p class="h2-sub">Two sides of the learning experience</p></Reveal>
+        <Reveal><p class="lead">{k.research.intro}</p></Reveal>
+
+        <Reveal>
+          <div class="people" id="krPeople" data-active="all">
+            <div class="people__figs" aria-hidden="true">
+              {people.map((p, i) => (
+                <span class="fig" data-kind={p} style={`--i:${i}`}>
+                  <svg viewBox="0 0 40 56"><circle cx="20" cy="12" r="9"/><path d="M4 54c0-12 7-21 16-21s16 9 16 21z"/></svg>
+                </span>
+              ))}
+            </div>
+
+            <div class="people__side">
+              <p class="people__total"><span>{total}</span> participants interviewed</p>
+              <div class="people__bar" aria-hidden="true">
+                {k.research.groups.map((g) => <span data-kind={g.key} style={`flex:${g.count}`}>{pct(g.count)}%</span>)}
+              </div>
+              <div class="people__btns" role="group" aria-label="Show a participant group">
+                {k.research.groups.map((g) => (
+                  <button type="button" class="people__btn" data-kind={g.key} aria-pressed="false" data-cursor="look">
+                    <strong>{g.count}</strong> {g.label.toLowerCase()} <span>· {pct(g.count)}%</span>
+                  </button>
+                ))}
+              </div>
+              {k.research.groups.map((g) => (
+                <p class="people__body" data-kind={g.key}>{g.body}</p>
+              ))}
+              <p class="people__hint" data-kind="all">Pick a group to see what we explored with them.</p>
+            </div>
+          </div>
+        </Reveal>
+        <Reveal><p class="note">{k.research.note}</p></Reveal>
+
+        <!-- user types -->
+        <Reveal><h3 class="h3">User types</h3></Reveal>
+        <div class="types">
+          {k.userTypes.map((u, i) => (
+            <Reveal delay={i * 80}>
+              <div class:list={['type', !u.needs.length && 'type--research']}>
+                <div class="type__img">
+                  <Picture name={u.image as any} alt={u.alt} sizes="(max-width: 780px) 92vw, 420px" />
+                </div>
+                <div class="type__body">
+                  <p class="type__name">{u.name}</p>
+                  <p class="type__desc">{u.body}</p>
+                  {u.needs.length ? (
+                    <>
+                      <p class="type__needs-h">Needs</p>
+                      <ul class="type__needs">{u.needs.map((n) => <li>{n}</li>)}</ul>
+                    </>
+                  ) : null}
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+        <Reveal><p class="lead lead--after">{k.userTypesClose}</p></Reveal>
+      </section>
+
+      <!-- ── hmw ────────────────────────────────────────────── -->
+      <section class="shell case__section case__section--hmw">
+        <Reveal>
+          <div class="hmw">
+            <p class="hmw__text">
+              How might we help educators <mark>organize</mark> and <mark>transform</mark>{' '}
+              existing teaching materials into <mark>reusable learning resources</mark>{' '}
+              while <mark>reducing manual effort</mark>?
+            </p>
+          </div>
+        </Reveal>
+      </section>
+
+      <!-- ── insights ───────────────────────────────────────── -->
+      <section id="insights" class="shell case__section">
+        <Reveal><h2 class="h2">Research insights</h2></Reveal>
+
+        <Reveal>
+          <button type="button" class="flow flow--wall" id="krWallOpen" data-cursor="zoom" aria-label="Open the insights wall full size">
+            <Picture name="kairuu-insights-wall" alt="" sizes="(max-width: 1320px) 100vw, 1320px" />
+            <span class="flow__zoom" aria-hidden="true">⤢ View full size</span>
+          </button>
+        </Reveal>
+        <!-- The wall is a picture, so its text is repeated here for screen readers. -->
+        <ol class="visually-hidden">
+          {k.insights.map((ins) => <li>{ins.title}: {ins.body}</li>)}
+        </ol>
+        <dialog class="lightbox" id="krWallDialog" aria-label="Research insights wall">
+          <form method="dialog"><button class="lightbox__close" aria-label="Close">×</button></form>
+          <div class="lightbox__scroll">
+            <img src={`/media/${wallImg.variants.at(-1)!.file}`} width={wallImg.width} height={wallImg.height} alt="Sticky-note wall with the five research insights, full size." loading="lazy" />
+          </div>
+        </dialog>
+      </section>
+
+      <!-- ── competition ────────────────────────────────────── -->
+      <section id="competition" class="shell case__section">
+        <Reveal><h2 class="h2">Competitive analysis</h2></Reveal>
+        <Reveal><p class="lead">{k.competition.intro}</p></Reveal>
+
+        <Reveal>
+          <p class="sub-h">The analysis focused on three questions</p>
+          <ol class="qs">{k.competition.questions.map((q) => <li>{q}</li>)}</ol>
+        </Reveal>
+
+        <Reveal>
+          <div class="comp" id="krComp">
+            <div class="comp__list" role="tablist" aria-label="Competitors">
+              {k.competition.products.map((p, i) => (
+                <button
+                  type="button"
+                  role="tab"
+                  class="comp__tab"
+                  id={`comp-tab-${i}`}
+                  aria-controls={`comp-panel-${i}`}
+                  aria-selected={i === 0 ? 'true' : 'false'}
+                  tabindex={i === 0 ? 0 : -1}
+                  data-cursor="look"
+                >
+                  <img class="comp__logo" src={`/logos/${p.logo}.webp`} alt="" width="32" height="32" />
+                  <span>{p.name}</span>
+                </button>
+              ))}
+            </div>
+            <div class="comp__panels">
+              {k.competition.products.map((p, i) => (
+                <div class="comp__panel" role="tabpanel" id={`comp-panel-${i}`} aria-labelledby={`comp-tab-${i}`} hidden={i !== 0}>
+                  <p class="comp__name">{p.name}</p>
+                  <p class="comp__note">{p.note}</p>
+                  <figure class="comp__shot"><Picture name={compShots[i]} alt={`${p.name} screen from the competitive analysis`} sizes="(max-width: 900px) 92vw, 720px" /></figure>
+                </div>
+              ))}
+            </div>
+          </div>
+        </Reveal>
+
+        <Reveal>
+          <div class="opps">
+            <p class="sub-h">Opportunities identified</p>
+            <ul class="checks">{k.competition.opportunities.map((o) => <li>{o}</li>)}</ul>
+          </div>
+        </Reveal>
+      </section>
+
+      <!-- ── define experience ──────────────────────────────── -->
+      <section id="experience" class="shell case__section">
+        <Reveal><h2 class="h2">Define experience</h2></Reveal>
+
+        <Reveal>
+          <div class="audience">
+            <div class="audience__item audience__item--primary">
+              <span class="audience__tag">Primary audience</span>
+              <span class="audience__name">New educators</span>
+            </div>
+            <div class="audience__item">
+              <span class="audience__tag">Secondary audience</span>
+              <span class="audience__name">Independent tutors</span>
+            </div>
+          </div>
+        </Reveal>
+        <Reveal><p class="lead">{k.experience.intro}</p></Reveal>
+
+        <ol class="principles">
+          {k.experience.principles.map((p, i) => (
+            <Reveal as="li" delay={i * 60}>
+              <span class="principles__num">0{i + 1}</span>
+              <span class="principles__title">{p.title}</span>
+              <span class="principles__body">{p.body}</span>
+            </Reveal>
+          ))}
+        </ol>
+
+        <!-- information architecture, shown as a working nav -->
+        <Reveal><h3 class="h3">Information architecture</h3></Reveal>
+        <Reveal><p class="lead">{k.ia.intro}</p></Reveal>
+
+        <Reveal>
+          <div class="ia" id="krIA">
+            <div class="ia__chrome" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="ia__app">
+              <div class="ia__nav" role="tablist" aria-label="Kairuu destinations">
+                <span class="ia__logo">kairuu</span>
+                {k.ia.destinations.map((dst, i) => (
+                  <button
+                    type="button"
+                    role="tab"
+                    class="ia__tab"
+                    id={`ia-tab-${i}`}
+                    aria-controls={`ia-panel-${i}`}
+                    aria-selected={i === 0 ? 'true' : 'false'}
+                    tabindex={i === 0 ? 0 : -1}
+                    data-cursor="open"
+                  >{dst.name}</button>
+                ))}
+              </div>
+              {k.ia.destinations.map((dst, i) => (
+                <div class="ia__panel" role="tabpanel" id={`ia-panel-${i}`} aria-labelledby={`ia-tab-${i}`} hidden={i !== 0}>
+                  <p class="ia__name">{dst.name}</p>
+                  <p class="ia__desc">{dst.body}</p>
+                  <ul class="ia__children">
+                    {dst.children.map((c, j) => <li style={`--j:${j}`}>{c}</li>)}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+          <p class="note">Click through the four destinations. What sits underneath each one is taken from the user flow below.</p>
+        </Reveal>
+        <Reveal><p class="lead lead--after">{k.ia.close}</p></Reveal>
+      </section>
+
+      <!-- ── core flow ──────────────────────────────────────── -->
+      <section id="flow" class="shell case__section">
+        <Reveal><h2 class="h2">Core user experience</h2></Reveal>
+        <Reveal><p class="lead">{k.core.intro}</p></Reveal>
+
+        <Reveal>
+          <div class="steps" id="krSteps">
+            <ol class="steps__list" role="tablist" aria-label="Core tasks">
+              {k.core.steps.map((s, i) => (
+                <li role="presentation">
+                  <button
+                    type="button"
+                    role="tab"
+                    class="steps__tab"
+                    id={`step-tab-${i}`}
+                    aria-controls={`step-panel-${i}`}
+                    aria-selected={i === 0 ? 'true' : 'false'}
+                    tabindex={i === 0 ? 0 : -1}
+                    data-cursor="next"
+                  >
+                    <span class="steps__n">{i + 1}</span>
+                    <span class="steps__t">{s.title}</span>
+                    <span class="steps__b">{s.body}</span>
+                  </button>
+                </li>
+              ))}
+            </ol>
+            <div class="steps__view">
+              {k.core.steps.map((s, i) => (
+                <div class="steps__panel" role="tabpanel" id={`step-panel-${i}`} aria-labelledby={`step-tab-${i}`} hidden={i !== 0}>
+                  <div class="browser">
+                    <div class="browser__bar" aria-hidden="true"><span></span><span></span><span></span></div>
+                    <Picture name={s.image as any} alt={s.alt} sizes="(max-width: 900px) 92vw, 760px" />
+                  </div>
+                  <p class="steps__chips">{s.chips.map((c) => <span class="chip">{c}</span>)}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </Reveal>
+
+        <Reveal><h3 class="h3">User flow</h3></Reveal>
+        <Reveal>
+          <button type="button" class="flow" id="krFlowOpen" data-cursor="zoom" aria-label="Open the user flow full size">
+            <Picture
+              name="kairuu-flow"
+              alt="Kairuu user flow: from the landing page, sign in or log in to a personal dashboard, then branch to My documents, Upload, Create, My content or Home."
+              sizes="(max-width: 1320px) 100vw, 1320px"
+            />
+            <span class="flow__zoom" aria-hidden="true">⤢ View full size</span>
+          </button>
+        </Reveal>
+        <dialog class="lightbox" id="krFlowDialog" aria-label="Kairuu user flow">
+          <form method="dialog"><button class="lightbox__close" aria-label="Close">×</button></form>
+          <div class="lightbox__scroll">
+            <img src={`/media/${flow.variants.at(-1)!.file}`} width={flow.width} height={flow.height} alt="Kairuu user flow, full size." />
+          </div>
+        </dialog>
+      </section>
+
+      <!-- ── visual design ──────────────────────────────────── -->
+      <section id="visual" class="shell case__section">
+        <Reveal><h2 class="h2">Visual design</h2></Reveal>
+        <Reveal><p class="lead">{k.visual.intro}</p></Reveal>
+
+        <!-- wireframes -->
+        <Reveal><h3 class="h3">Wireframes</h3></Reveal>
+        <Reveal>
+          <div class="shots shots--wires" id="krWires">
+            <div class="shots__main">
+              {wires.map((sc, i) => (
+                <figure class="shots__frame" data-screen={sc.key} hidden={i !== 0}>
+                  <Picture name={wire(sc.key)} alt={`${sc.label} wireframe of the first prototype`} sizes="(max-width: 900px) 92vw, 1100px" />
+                </figure>
+              ))}
+            </div>
+            <div class="shots__thumbs" role="tablist" aria-label="Wireframes">
+              {wires.map((sc, i) => (
+                <button type="button" role="tab" class="shots__thumb" aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} aria-label={sc.label} data-screen={sc.key} data-cursor="look">
+                  <Picture name={wire(sc.key)} alt="" sizes="180px" />
+                </button>
+              ))}
+            </div>
+          </div>
+          <p class="note">The structure of the first prototype</p>
+        </Reveal>
+
+        <!-- palette -->
+        <Reveal><h3 class="h3">Color</h3></Reveal>
+        <Reveal><p class="lead">{k.visual.color}</p></Reveal>
+        <Reveal>
+          <div class="palette" id="krPalette">
+            <ul class="swatches">
+              {k.visual.palette.map((c, i) => (
+                <li>
+                  <button type="button" class="swatch" style={`--c:${c.hex}`} data-hex={c.hex} aria-pressed={i === 0 ? 'true' : 'false'} data-cursor="copy">
+                    <span class="swatch__chip" aria-hidden="true"></span>
+                    <span class="swatch__name">{c.name}</span>
+                    <span class="swatch__role">{c.role}</span>
+                    <span class="swatch__hex">{c.hex}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+            <p class="note">Click a swatch to copy its hex.</p>
+          </div>
+        </Reveal>
+
+        <!-- type -->
+        <Reveal><h3 class="h3">Typography</h3></Reveal>
+        <Reveal><p class="lead">{k.visual.type}</p></Reveal>
+        <Reveal>
+          <div class="specimen" id="krType" style="--w:700">
+            <div class="specimen__top">
+              <span class="specimen__family">Nunito</span>
+              <label class="specimen__ctl">
+                <span>Weight <output id="krWeightOut">700</output></span>
+                <input type="range" id="krWeight" min="200" max="1000" step="100" value="700" />
+              </label>
+            </div>
+            <p class="specimen__sample" contenteditable="true" spellcheck="false" aria-label="Type specimen. Editable." data-cursor="type">
+              Biology 101 · Lesson plan
+            </p>
+            <div class="specimen__scale">
+              <span style="font-weight:900">Aa</span>
+              <span style="font-weight:700">Aa</span>
+              <span style="font-weight:500">Aa</span>
+              <span style="font-weight:300">Aa</span>
+            </div>
+            <p class="note">Edit the line above, or drag the slider through Nunito’s weights.</p>
+          </div>
+        </Reveal>
+
+        <Reveal>
+          <div class="priorities">
+            <p class="sub-h">The design prioritizes</p>
+            <ul class="checks">{k.visual.priorities.map((p) => <li>{p}</li>)}</ul>
+            <p class="priorities__close">{k.visual.close}</p>
+          </div>
+        </Reveal>
+
+        <div class="ph-grid">
+          <Reveal><Placeholder label="Visual explorations" note="Visual 4 from the doc." ratio="4 / 3" /></Reveal>
+          <Reveal delay={70}><Placeholder label="Annotated visual designs" note="Final screens with design notes." ratio="4 / 3" /></Reveal>
+        </div>
+      </section>
+
+      <!-- ── testing ────────────────────────────────────────── -->
+      <section id="testing" class="shell case__section">
+        <Reveal><h2 class="h2">Usability testing & iteration</h2></Reveal>
+
+        <Reveal>
+          <ul class="tally">
+            <li><span class="tally__n" data-count="3">3</span><span>moderated usability sessions</span></li>
+            <li><span class="tally__n" data-count="2">2</span><span>university educators</span></li>
+            <li><span class="tally__n" data-count="1">1</span><span>external participant</span></li>
+            <li><span class="tally__n" data-count="3">3</span><span>usability issues, addressed in the prototype</span></li>
+          </ul>
+        </Reveal>
+        <div class="prose">
+          {k.testing.map((p) => <Reveal><p>{p}</p></Reveal>)}
+        </div>
+
+        <Reveal>
+          <div class="cmp-bar">
+            <div class="chips" role="tablist" aria-label="Usability fix to compare" id="krCmpTabs">
+              {k.fixes.map((f, i) => (
+                <button type="button" role="tab" class="chip" aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-screen={f.key}>{f.label}</button>
+              ))}
+            </div>
+          </div>
+          <div class="compare" id="krCompare" style="--pos:50%">
+            <div class="compare__pane compare__pane--before">
+              {k.fixes.map((f, i) => (
+                <div class="compare__img" data-screen={f.key} hidden={i !== 0}>
+                  <Picture name={fixShot(f.key, 'before')} alt={`${f.label}, in the first version`} sizes="(max-width: 900px) 92vw, 1100px" />
+                </div>
+              ))}
+            </div>
+            <div class="compare__pane compare__pane--after" aria-hidden="true">
+              {k.fixes.map((f, i) => (
+                <div class="compare__img" data-screen={f.key} hidden={i !== 0}>
+                  <Picture name={fixShot(f.key, 'after')} alt="" sizes="(max-width: 900px) 92vw, 1100px" />
+                </div>
+              ))}
+            </div>
+            <span class="compare__tag compare__tag--before" aria-hidden="true">Before</span>
+            <span class="compare__tag compare__tag--after" aria-hidden="true">After</span>
+            <span class="compare__handle" aria-hidden="true"><span>⟷</span></span>
+            <input
+              class="compare__range"
+              type="range"
+              min="0"
+              max="100"
+              value="50"
+              aria-label="Slide between before and after"
+              data-cursor="drag"
+            />
+          </div>
+          <div class="cmp-cap">
+            <div aria-live="polite">
+              {k.fixes.map((f, i) => (
+                <div class="cmp-cap__item" data-screen={f.key} hidden={i !== 0}>
+                  <p class="cmp-cap__count">Fix {i + 1} of {k.fixes.length}</p>
+                  <p class="cmp-cap__p">{f.body}</p>
+                </div>
+              ))}
+            </div>
+            <p class="cmp-cap__links">
+              <a href={k.links.before} target="_blank" rel="noopener noreferrer" data-cursor="before">Try the first version ↗</a>
+              <a href={k.links.prototype} target="_blank" rel="noopener noreferrer" data-cursor="after">Try the new one ↗</a>
+            </p>
+          </div>
+        </Reveal>
+      </section>
+
+      <!-- ── outcomes ───────────────────────────────────────── -->
+      <section id="outcomes" class="shell case__section">
+        <Reveal><h2 class="h2">Measuring outcomes</h2></Reveal>
+
+        <Reveal>
+          <div class="status">
+            <span class="status__dot" aria-hidden="true"></span>
+            <span class="status__label">In development · undergoing university approval</span>
+            <span class="status__body">{k.outcomes.status}</span>
+          </div>
+        </Reveal>
+        <Reveal><p class="lead">{k.outcomes.caveat}</p></Reveal>
+
+        <Reveal>
+          <div class="target" id="krTarget">
+            <p class="target__h">Target, not a measured result</p>
+            <p class="target__line">{k.outcomes.target}</p>
+            <div class="target__bars" aria-hidden="true">
+              <div class="target__row"><span class="target__lbl">Time to organize today</span><span class="target__bar target__bar--now"></span></div>
+              <div class="target__row"><span class="target__lbl">Target</span><span class="target__bar target__bar--goal"><em>−50%</em></span></div>
+            </div>
+          </div>
+        </Reveal>
+
+        <Reveal>
+          <div class="measures">
+            <p class="sub-h">Future evaluation should investigate</p>
+            <ul class="measures__list">
+              {k.outcomes.measures.map((m) => <li><span class="measures__box" aria-hidden="true"></span>{m}</li>)}
+            </ul>
+            <p class="measures__close">{k.outcomes.close}</p>
+          </div>
+        </Reveal>
+
+        <Reveal>
+          <div class="final">
+            <div class="final__copy">
+              <h3 class="final__h">Final prototype</h3>
+              <div class="kr-links">
+                <a class="kr-btn" href={k.links.prototype} target="_blank" rel="noopener noreferrer" data-cursor="try it">Open the Figma prototype ↗</a>
+                {k.links.github ? (
+                  <a class="kr-btn kr-btn--ghost" href={k.links.github} target="_blank" rel="noopener noreferrer" data-cursor="code">GitHub ↗</a>
+                ) : (
+                  <span class="kr-btn kr-btn--ghost kr-btn--off" aria-disabled="true">GitHub · link coming</span>
+                )}
+              </div>
+            </div>
+            <div class="caro" id="krCaro" role="group" aria-roledescription="carousel" aria-label="Final prototype screens">
+              <ul class="caro__track" tabindex="0" aria-label="Screens, scroll sideways">
+                {screens.map((sc) => (
+                  <li class="caro__slide">
+                    <Picture name={after(sc.key)} alt={`${sc.label} screen of the final prototype`} sizes="(max-width: 1320px) 92vw, 1200px" />
+                  </li>
+                ))}
+              </ul>
+              <div class="caro__bar">
+                <p class="caro__cap" aria-live="polite"><span id="krCaroLabel">{screens[0].label}</span> <span class="caro__n"><span id="krCaroN">1</span> of {screens.length}</span></p>
+                <div class="caro__btns">
+                  <button type="button" class="caro__btn" data-dir="-1" aria-label="Previous screen">←</button>
+                  <button type="button" class="caro__btn" data-dir="1" aria-label="Next screen">→</button>
+                </div>
+              </div>
+              <div class="caro__thumbs">
+                {screens.map((sc, i) => (
+                  <button type="button" class="shots__thumb caro__thumb" aria-label={sc.label} aria-current={i === 0 ? 'true' : undefined} data-cursor="look">
+                    <Picture name={after(sc.key)} alt="" sizes="130px" />
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        </Reveal>
+      </section>
+
+      <!-- ── future ─────────────────────────────────────────── -->
+      <section id="future" class="shell case__section">
+        <Reveal><h2 class="h2">Refinements & future opportunities</h2></Reveal>
+        <div class="future">
+          {k.future.map((f, i) => (
+            <Reveal delay={i * 70}>
+              <div class="future__card">
+                <span class="future__n">0{i + 1}</span>
+                <p class="future__t">{f.title}</p>
+                <p class="future__b">{f.body}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      <!-- ── next ───────────────────────────────────────────── -->
+      <section class="shell case__section case__next-wrap">
+        {next ? (
+          <a class="case__next" href={`/work/${next.id}/`} data-cursor="keep going" data-wash={next.data.accent} style={`--accent:${next.data.accent}`}>
+            <span class="case__next-label">Back to the start · case study 01</span>
+            <span class="case__next-title">{next.data.title}</span>
+            <span class="case__next-tag">{next.data.tagline}</span>
+          </a>
+        ) : null}
+        <p class="case__escape">
+          Or step out of the work. <a href="/about/" data-chapter="about" data-cursor="hi">chapter 02, get to know me →</a>
+        </p>
+      </section>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  /* ---------- shared ---------- */
+  .case__section { padding: 72px var(--gutter); scroll-margin-top: 58px; }
+  .case__section--hmw { padding-block: 40px; }
+  .h2 {
+    font-family: var(--font-display); font-style: italic;
+    font-size: clamp(30px, 4.2vw, 46px); line-height: 1.1;
+    margin-bottom: 24px; text-wrap: balance;
+  }
+  .h2:has(+ .h2-sub) { margin-bottom: 10px; }
+  .h2-sub { font-size: clamp(18px, 2vw, 22px); line-height: 1.35; margin-bottom: 24px; text-wrap: balance; }
+  .h3 {
+    font-family: var(--font-display); font-style: italic;
+    font-size: clamp(21px, 2.6vw, 27px); margin: 64px 0 14px;
+  }
+  .lead { font-size: clamp(15px, 1.2vw, 17px); line-height: 1.65; color: var(--ink-soft); max-width: 64ch; margin-bottom: 28px; }
+  .lead--after { margin-top: 30px; color: var(--ink); }
+  .note { font-size: 13px; color: var(--ink-soft); margin-top: 12px; }
+  .sub-h { font-size: 11px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 14px; }
+  .prose { display: grid; gap: 14px; max-width: 62ch; }
+  .prose p { font-size: clamp(15px, 1.2vw, 17px); line-height: 1.7; }
+  .chip { font-size: 11px; padding: 5px 12px; border-radius: 14px; background: var(--card); border: 1px solid var(--border); color: var(--ink-soft); }
+
+  /* ---------- hero ---------- */
+  .kr-hero { position: relative; z-index: 1; padding: 112px 0 64px; }
+  .kr-hero::after {
+    content: ''; position: absolute; inset: auto 0 0 0; height: 120px;
+    background: linear-gradient(to bottom, transparent, var(--bg)); pointer-events: none;
+  }
+  .kr-hero__grid {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: clamp(28px, 4vw, 64px); align-items: center;
+  }
+  .kr-back { display: inline-block; font-size: 12.5px; color: var(--ink-soft); text-decoration: none; margin-bottom: 28px; }
+  .kr-back:hover { color: var(--ink); }
+  .kr-eyebrow { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 12px; }
+  .kr-title { font-family: var(--font-display); font-style: italic; font-size: clamp(48px, 8vw, 88px); line-height: 0.95; margin-bottom: 16px; }
+  .kr-tagline { font-size: clamp(18px, 2.2vw, 23px); line-height: 1.32; max-width: 26ch; text-wrap: balance; }
+
+  .kr-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+  .kr-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    text-decoration: none; background: var(--ink); color: var(--bg);
+    padding: 11px 20px; border-radius: 24px; font-size: 13.5px; border: 1px solid var(--ink);
+    transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+  }
+  .kr-btn:hover, .kr-btn:focus-visible { transform: translateY(-2px); box-shadow: 0 12px 24px -14px color-mix(in oklab, var(--accent) 90%, black); }
+  .kr-btn--ghost { background: var(--card); color: var(--ink); border-color: var(--border); }
+  .kr-btn--off { color: var(--ink-faint); border-style: dashed; cursor: default; }
+  .kr-btn--off:hover { transform: none; box-shadow: none; }
+
+  .stack { position: relative; aspect-ratio: 16 / 11; perspective: 1400px; }
+  .stack__card {
+    position: absolute; width: 78%;
+    border-radius: 12px; overflow: hidden;
+    border: 1px solid var(--border); background: var(--card);
+    box-shadow: 0 30px 60px -30px rgba(40, 30, 80, 0.45);
+    transition: transform var(--dur-slow) var(--ease);
+  }
+  .stack__card :global(img) { display: block; width: 100%; height: auto; }
+  .stack__card--1 { left: 0; top: 0; transform: rotate(-3deg) translate(calc(var(--mx, 0) * -10px), calc(var(--my, 0) * -8px)); z-index: 3; }
+  .stack__card--2 { left: 11%; top: 18%; transform: rotate(1.5deg) translate(calc(var(--mx, 0) * 6px), calc(var(--my, 0) * 4px)); z-index: 2; }
+  .stack__card--3 { left: 22%; top: 36%; transform: rotate(4deg) translate(calc(var(--mx, 0) * 16px), calc(var(--my, 0) * 12px)); z-index: 1; }
+  .stack:hover .stack__card--1 { transform: rotate(-6deg) translate(-6%, -4%); }
+  .stack:hover .stack__card--3 { transform: rotate(7deg) translate(6%, 6%); }
+
+  /* ---------- overview ---------- */
+  .kr-two { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(220px, 1fr); gap: 48px; align-items: start; }
+  .facts { margin: 0; display: grid; gap: 16px; padding: 22px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); }
+  .facts dt { font-size: 10.5px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 4px; }
+  .facts dd { margin: 0; font-size: 14px; line-height: 1.45; }
+
+  .challenge {
+    margin-top: 48px; padding: clamp(24px, 3vw, 40px);
+    border-radius: var(--radius-lg); background: var(--ink); color: var(--bg);
+    position: relative; overflow: hidden;
+  }
+  .challenge::after {
+    content: ''; position: absolute; right: -60px; top: -60px; width: 220px; height: 220px; border-radius: 50%;
+    background: radial-gradient(circle, color-mix(in oklab, var(--kr-green) 70%, transparent), transparent 70%);
+    opacity: .5;
+  }
+  .challenge__label { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #9BE0B5; margin-bottom: 12px; }
+  .challenge__text { font-family: var(--font-display); font-size: clamp(20px, 2.6vw, 28px); line-height: 1.3; max-width: 36ch; position: relative; z-index: 1; }
+
+  /* ---------- problem ---------- */
+  .info { border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; background: var(--card); }
+  .info__row { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .info__item + .info__item { border-left: 1px solid var(--border); }
+  .info__art { padding: 24px; }
+  .info__art :global(svg) { display: block; width: 100%; height: auto; }
+  .info__art--scattered { background: #eeeffb; }
+  .info__art--time { background: #eaf5ef; }
+  .info__art--updates { background: #fdf1e6; }
+  .info__text { padding: 24px 26px 30px; }
+  .info__title { font-size: clamp(18px, 1.6vw, 20px); font-weight: 500; line-height: 1.3; margin-bottom: 8px; text-wrap: balance; }
+  .info__body { font-size: 15px; line-height: 1.6; color: var(--ink-soft); }
+  .info__close {
+    padding: clamp(24px, 3vw, 36px); border-top: 1px solid var(--border); text-align: center; text-wrap: balance;
+    font-size: clamp(18px, 1.9vw, 23px); line-height: 1.5;
+  }
+  .info__close strong { font-weight: 500; padding: 2px 10px; border-radius: 8px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  .info__a { background: #d3eddd; color: #1f5c39; }
+  .info__b { background: #e0e1f8; color: #3d41a8; }
+
+  /* ---------- research: participants ---------- */
+  .people {
+    display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 36px; align-items: center;
+    padding: clamp(22px, 3vw, 36px); border-radius: var(--radius-lg); background: var(--card); border: 1px solid var(--border);
+    --edu: var(--kr-indigo); --stu: #A98BE9;
+  }
+  .people__figs { display: flex; justify-content: center; align-items: flex-end; gap: clamp(6px, 1.4vw, 16px); }
+  .fig { width: clamp(40px, 6vw, 68px); transition: transform var(--dur) var(--ease), opacity var(--dur) var(--ease); }
+  .fig svg { width: 100%; height: auto; display: block; }
+  .fig[data-kind='educator'] { color: var(--edu); }
+  .fig[data-kind='student'] { color: var(--stu); }
+  .fig svg * { fill: currentColor; }
+  :global(.in-view) .fig { animation: pop .5s var(--ease) both; animation-delay: calc(var(--i) * 90ms); }
+  @keyframes pop { from { transform: translateY(14px) scale(.8); opacity: 0; } }
+  .people[data-active='educator'] .fig[data-kind='student'],
+  .people[data-active='student'] .fig[data-kind='educator'] { opacity: .18; transform: scale(.92); }
+  .people[data-active='educator'] .fig[data-kind='educator'],
+  .people[data-active='student'] .fig[data-kind='student'] { transform: translateY(-6px); }
+
+  .people__total { font-size: 14px; color: var(--ink-soft); margin-bottom: 12px; }
+  .people__total span { font-family: var(--font-display); font-size: 44px; color: var(--ink); line-height: 1; margin-right: 6px; vertical-align: -6px; }
+  .people__bar { display: flex; height: 30px; border-radius: 15px; overflow: hidden; margin-bottom: 16px; font-size: 11.5px; color: #fff; }
+  .people__bar span { display: grid; place-items: center; transition: opacity var(--dur) var(--ease); }
+  .people__bar [data-kind='educator'] { background: var(--edu); }
+  .people__bar [data-kind='student'] { background: var(--stu); }
+  .people[data-active='educator'] .people__bar [data-kind='student'],
+  .people[data-active='student'] .people__bar [data-kind='educator'] { opacity: .25; }
+  .people__btns { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .people__btn {
+    font-size: 13px; padding: 8px 14px; border-radius: 20px; border: 1px solid var(--border); background: var(--bg);
+    transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease);
+  }
+  .people__btn span { color: var(--ink-faint); }
+  .people__btn[data-kind='educator'][aria-pressed='true'] { background: color-mix(in oklab, var(--edu) 16%, var(--card)); border-color: var(--edu); }
+  .people__btn[data-kind='student'][aria-pressed='true'] { background: color-mix(in oklab, var(--stu) 18%, var(--card)); border-color: var(--stu); }
+  .people__body, .people__hint { font-size: 14px; line-height: 1.6; min-height: 3.2em; }
+  .people__hint { color: var(--ink-faint); }
+  .people__body { display: none; }
+  .people[data-active='educator'] .people__body[data-kind='educator'],
+  .people[data-active='student'] .people__body[data-kind='student'] { display: block; animation: fade .3s var(--ease); }
+  .people:not([data-active='all']) .people__hint { display: none; }
+  @keyframes fade { from { opacity: 0; transform: translateY(4px); } }
+
+  /* user types */
+  .types { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .types > :global(.reveal) { display: flex; }
+  .type {
+    flex: 1; display: flex; flex-direction: column; border-radius: var(--radius); overflow: hidden;
+    background: var(--card); border: 1px solid var(--border);
+    transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+  }
+  .type:hover { transform: translateY(-4px); box-shadow: 0 20px 34px -24px rgba(40, 30, 80, .5); }
+  .type__img { position: relative; aspect-ratio: 4 / 3; overflow: hidden; }
+  .type__img :global(img) { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform var(--dur-slow) var(--ease); }
+  .type:hover .type__img :global(img) { transform: scale(1.05); }
+  .type__body { padding: 20px 22px 24px; }
+  .type__name { font-family: var(--font-display); font-style: italic; font-size: 22px; margin-bottom: 8px; }
+  .type__desc { font-size: 14px; line-height: 1.6; color: var(--ink-soft); }
+  .type__needs-h { font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-faint); margin: 18px 0 8px; }
+  .type__needs { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+  .type__needs li { font-size: 13.5px; line-height: 1.45; padding-left: 20px; position: relative; }
+  .type__needs li::before {
+    content: ''; position: absolute; left: 0; top: .35em; width: 11px; height: 11px; border-radius: 50%;
+    background: color-mix(in oklab, var(--kr-green) 22%, transparent); border: 1.5px solid var(--kr-green);
+  }
+
+  /* ---------- hmw ---------- */
+  .hmw { background: var(--ink); color: var(--bg); border-radius: var(--radius-lg); padding: clamp(28px, 4.5vw, 60px); }
+  .hmw__text { font-family: var(--font-display); font-size: clamp(22px, 3.2vw, 36px); line-height: 1.3; max-width: 34ch; }
+  .hmw mark {
+    color: inherit; background: linear-gradient(transparent 62%, color-mix(in oklab, var(--kr-indigo) 80%, transparent) 62%) no-repeat;
+    background-size: 0% 100%; transition: background-size 0.9s var(--ease);
+  }
+  :global(.in-view) .hmw mark { background-size: 100% 100%; }
+  :global(.in-view) .hmw mark:nth-of-type(2) { transition-delay: .25s; }
+  :global(.in-view) .hmw mark:nth-of-type(3) { transition-delay: .5s; }
+  :global(.in-view) .hmw mark:nth-of-type(4) { transition-delay: .75s; }
+
+  /* ---------- insight wall ---------- */
+  .flow.flow--wall { margin-top: 18px; padding: 0; background: #f7f6f2; }
+  @media (max-width: 720px) { .flow--wall .flow__zoom { right: 8px; bottom: 8px; font-size: 11px; padding: 5px 10px; } }
+
+  /* ---------- competition ---------- */
+  .qs { margin: 0 0 32px; padding: 0; list-style: none; counter-reset: q; display: grid; gap: 10px; }
+  .qs li { counter-increment: q; display: flex; gap: 14px; font-size: 15px; line-height: 1.5; padding: 14px 18px; border-radius: 12px; background: var(--card); border: 1px solid var(--border); }
+  .qs li::before { content: 'Q' counter(q); font-size: 12px; color: var(--accent); font-weight: 500; padding-top: 2px; }
+
+  .comp { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 20px; align-items: start; }
+  .comp__list { display: grid; gap: 6px; }
+  .comp__tab {
+    display: flex; align-items: center; gap: 12px; text-align: left; font-size: 14px;
+    padding: 10px 12px; border-radius: 12px; border: 1px solid transparent; background: none;
+    transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease);
+  }
+  .comp__tab:hover { background: var(--card); }
+  .comp__tab[aria-selected='true'] { background: var(--card); border-color: color-mix(in oklab, var(--accent) 45%, var(--border)); }
+  .comp__logo { width: 32px; height: 32px; border-radius: 8px; flex: none; }
+  .comp__panel { animation: fade .3s var(--ease); }
+  .comp__name { font-family: var(--font-display); font-style: italic; font-size: 26px; margin-bottom: 6px; }
+  .comp__note { font-size: 15px; line-height: 1.6; color: var(--ink-soft); margin-bottom: 16px; max-width: 56ch; }
+  .comp__shot { margin: 0; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); background: var(--card); box-shadow: 0 18px 40px -28px rgb(0 0 0 / .35); }
+  .comp__shot :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top left; }
+
+  .opps { margin-top: 40px; }
+  .checks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+  .checks li {
+    position: relative; font-size: 14.5px; line-height: 1.5; padding: 14px 16px 14px 46px;
+    border-radius: 12px; background: var(--card); border: 1px solid var(--border);
+  }
+  .checks li::before {
+    content: '✓'; position: absolute; left: 14px; top: 13px; width: 22px; height: 22px; border-radius: 50%;
+    display: grid; place-items: center; font-size: 12px; color: #fff; background: var(--kr-green);
+  }
+
+  /* ---------- experience ---------- */
+  .audience { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 22px; }
+  .audience__item { flex: 1 1 220px; display: grid; gap: 4px; padding: 18px 20px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--border); }
+  .audience__item--primary { flex-grow: 1.6; border-color: color-mix(in oklab, var(--kr-green) 50%, var(--border)); background: color-mix(in oklab, var(--kr-green) 8%, var(--card)); }
+  .audience__tag { font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
+  .audience__name { font-family: var(--font-display); font-style: italic; font-size: 22px; }
+
+  .principles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+  .principles > :global(li) {
+    display: grid; gap: 6px; padding: 22px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--border);
+    transition: transform var(--dur) var(--ease), border-color var(--dur) var(--ease);
+  }
+  .principles > :global(li:hover) { transform: translateY(-3px); border-color: color-mix(in oklab, var(--accent) 40%, var(--border)); }
+  .principles__num { font-family: var(--font-display); font-size: 28px; color: color-mix(in oklab, var(--accent) 70%, var(--card)); line-height: 1; margin-bottom: 6px; }
+  .principles__title { font-size: 16px; font-weight: 500; }
+  .principles__body { font-size: 14px; line-height: 1.55; color: var(--ink-soft); }
+
+  /* IA as a little working app */
+  .ia { border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border); background: #F1F5F9; font-family: var(--font-nunito), var(--font-body); box-shadow: 0 24px 50px -34px rgba(40, 30, 80, .5); }
+  .ia__chrome { display: flex; gap: 6px; padding: 10px 14px; background: #e3e8ee; }
+  .ia__chrome span, .browser__bar span { width: 10px; height: 10px; border-radius: 50%; background: #c9d0d8; }
+  .ia__app { display: grid; grid-template-columns: 200px minmax(0, 1fr); min-height: 300px; }
+  .ia__nav { background: #fff; padding: 18px 12px; display: flex; flex-direction: column; gap: 4px; border-right: 1px solid #e3e8ee; }
+  .ia__logo { font-weight: 900; font-size: 19px; color: var(--kr-green); padding: 0 10px 14px; letter-spacing: -.01em; }
+  .ia__tab {
+    text-align: left; font-family: inherit; font-weight: 700; font-size: 14.5px; color: #4a5568;
+    padding: 10px 12px; border-radius: 10px; border: 0; background: none;
+    transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
+  }
+  .ia__tab:hover { background: #F1F5F9; }
+  .ia__tab[aria-selected='true'] { background: color-mix(in oklab, var(--kr-green) 14%, #fff); color: #22683f; }
+  .ia__panel { padding: 26px 28px; color: var(--kr-blue); }
+  .ia__name { font-weight: 900; font-size: 26px; margin-bottom: 4px; }
+  .ia__desc { font-size: 15px; color: #4a5568; margin-bottom: 18px; }
+  .ia__children { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; }
+  .ia__children li {
+    font-size: 13.5px; font-weight: 600; line-height: 1.35; padding: 14px; border-radius: 12px; background: #fff;
+    border: 1px solid #e3e8ee; border-left: 3px solid var(--kr-teal);
+    animation: rise .4s var(--ease) both; animation-delay: calc(var(--j) * 60ms);
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+
+  /* ---------- core flow ---------- */
+  .steps { display: grid; grid-template-columns: minmax(240px, 0.8fr) minmax(0, 1.6fr); gap: 24px; align-items: start; }
+  .steps__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .steps__tab {
+    width: 100%; text-align: left; display: grid; grid-template-columns: auto 1fr; gap: 2px 14px;
+    padding: 16px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--card);
+    transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+  }
+  .steps__tab[aria-selected='true'] { border-color: var(--accent); box-shadow: 0 12px 24px -18px color-mix(in oklab, var(--accent) 80%, black); }
+  .steps__n {
+    grid-row: 1 / 3; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-size: 13px;
+    background: color-mix(in oklab, var(--accent) 14%, var(--card)); color: var(--ink);
+    transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
+  }
+  .steps__tab[aria-selected='true'] .steps__n { background: var(--accent); color: #fff; }
+  .steps__t { font-size: 15.5px; font-weight: 500; }
+  .steps__b { font-size: 13.5px; line-height: 1.55; color: var(--ink-soft); grid-column: 2; display: none; }
+  .steps__tab[aria-selected='true'] .steps__b { display: block; animation: fade .3s var(--ease); }
+  .steps__panel { animation: fade .35s var(--ease); }
+  .browser { border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: var(--card); box-shadow: 0 24px 50px -34px rgba(40, 30, 80, .5); }
+  .browser__bar { display: flex; gap: 6px; padding: 9px 12px; background: #eef0f3; }
+  .browser :global(img) { display: block; width: 100%; height: auto; }
+  .steps__chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+
+  .flow {
+    all: unset; box-sizing: border-box; display: block; position: relative; width: 100%; cursor: zoom-in;
+    border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); background: #fff; padding: 12px;
+  }
+  .flow:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .flow :global(img) { display: block; width: 100%; height: auto; }
+  .flow__zoom {
+    position: absolute; right: 14px; bottom: 14px; font-size: 12px; padding: 7px 12px; border-radius: 16px;
+    background: var(--ink); color: var(--bg); opacity: .85; transition: opacity var(--dur) var(--ease);
+  }
+  .flow:hover .flow__zoom { opacity: 1; }
+  .lightbox { width: min(96vw, 2100px); max-height: 92vh; padding: 0; border: 0; border-radius: var(--radius); background: #fff; }
+  .lightbox::backdrop { background: rgba(30, 25, 20, .6); backdrop-filter: blur(4px); }
+  .lightbox__scroll { overflow: auto; max-height: 92vh; }
+  .lightbox__scroll img { display: block; min-width: 1400px; width: 100%; height: auto; }
+  .lightbox__close {
+    position: absolute; right: 12px; top: 12px; z-index: 2; width: 36px; height: 36px; border-radius: 50%;
+    border: 0; background: var(--ink); color: var(--bg); font-size: 20px; line-height: 1;
+  }
+
+  /* ---------- visual ---------- */
+  .swatches { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+  .swatch {
+    all: unset; box-sizing: border-box; display: grid; gap: 2px; width: 100%; cursor: pointer;
+    padding: 10px; border-radius: var(--radius); border: 1px solid transparent; transition: border-color var(--dur) var(--ease), transform var(--dur) var(--ease);
+  }
+  .swatch:hover { transform: translateY(-3px); border-color: var(--border); }
+  .swatch:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .swatch__chip {
+    height: 92px; border-radius: 12px; background: var(--c); margin-bottom: 10px;
+    border: 1px solid color-mix(in oklab, var(--ink) 10%, transparent);
+    transition: height var(--dur) var(--ease);
+  }
+  .swatch:hover .swatch__chip { height: 104px; }
+  .swatch__name { font-size: 14px; font-weight: 500; }
+  .swatch__role { font-size: 12.5px; color: var(--ink-soft); line-height: 1.4; }
+  .swatch__hex { font-size: 11.5px; color: var(--ink-faint); font-variant-numeric: tabular-nums; letter-spacing: .03em; margin-top: 2px; }
+
+  .specimen { padding: clamp(22px, 3vw, 36px); border-radius: var(--radius-lg); background: #F1F5F9; color: var(--kr-blue); font-family: var(--font-nunito), var(--font-body); }
+  .specimen__top { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; margin-bottom: 10px; }
+  .specimen__family { font-weight: 800; font-size: 15px; color: var(--kr-green); }
+  .specimen__ctl { display: flex; align-items: center; gap: 12px; font-size: 13px; color: #4a5568; font-weight: 600; }
+  .specimen__ctl input { accent-color: var(--kr-green); width: 180px; }
+  .specimen__sample {
+    font-weight: var(--w); font-size: clamp(34px, 6vw, 72px); line-height: 1.08; letter-spacing: -.01em;
+    outline: none; border-radius: 8px; padding: 4px 0; transition: font-weight .2s linear;
+  }
+  .specimen__sample:focus-visible { box-shadow: 0 0 0 2px var(--kr-green); }
+  .specimen__scale { display: flex; gap: 22px; font-size: 34px; margin-top: 10px; color: var(--kr-indigo); }
+  .specimen .note { color: #4a5568; }
+
+  .priorities { margin-top: 40px; }
+  .priorities__close { margin-top: 22px; font-family: var(--font-display); font-style: italic; font-size: clamp(18px, 2.2vw, 23px); max-width: 40ch; }
+  .ph-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 40px; }
+
+  /* ---------- testing ---------- */
+  .tally { list-style: none; margin: 0 0 30px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+  .tally li { display: grid; gap: 4px; padding: 20px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--border); font-size: 13.5px; color: var(--ink-soft); line-height: 1.4; }
+  .tally__n { font-family: var(--font-display); font-size: 44px; line-height: 1; color: var(--ink); }
+
+  .compare { position: relative; margin-top: 34px; border-radius: var(--radius); overflow: hidden; }
+  .compare__pane--after {
+    position: absolute; inset: 0; clip-path: inset(0 0 0 var(--pos));
+  }
+  .compare { border: 1px solid var(--border); background: var(--card); }
+  .compare__img :global(img) { display: block; width: 100%; height: auto; }
+  .compare__tag {
+    position: absolute; bottom: 12px; padding: 4px 10px; border-radius: 99px; font-size: 12px; font-weight: 600;
+    background: color-mix(in oklab, var(--ink) 85%, transparent); color: var(--bg); pointer-events: none;
+    box-shadow: 0 4px 12px -6px rgb(0 0 0 / .4);
+  }
+  .compare__tag--before { left: 12px; }
+  .compare__tag--after { right: 12px; background: var(--kr-green); color: #fff; }
+  .cmp-bar { margin-top: 34px; }
+  .cmp-bar + .compare { margin-top: 14px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    font: inherit; font-size: 14px; padding: 7px 14px; border-radius: 99px; cursor: pointer; white-space: nowrap;
+    border: 1px solid var(--border); background: transparent; color: var(--ink-soft);
+    transition: background .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease);
+  }
+  .chip:hover { background: var(--card); color: var(--ink); }
+  .chip[aria-selected='true'] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .cmp-cap {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px 32px; align-items: end;
+    margin-top: 16px; padding: 18px 22px; border-radius: var(--radius);
+    background: var(--card); border: 1px solid var(--border); border-left: 3px solid var(--kr-green);
+  }
+  .cmp-cap__item { animation: fade .3s var(--ease); }
+  .cmp-cap__count { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--kr-green); margin-bottom: 6px; }
+  .cmp-cap__p { font-size: 16px; line-height: 1.6; color: var(--ink); max-width: 64ch; }
+  .cmp-cap__links { display: flex; flex-direction: column; gap: 6px; font-size: 14px; white-space: nowrap; }
+  .cmp-cap__links a { color: var(--ink-soft); text-decoration: underline; text-underline-offset: 3px; }
+  .cmp-cap__links a:hover { color: var(--ink); }
+  @media (max-width: 720px) {
+    .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -4px; padding: 2px 4px; }
+    .chips::-webkit-scrollbar { display: none; }
+    .cmp-cap { grid-template-columns: minmax(0, 1fr); padding: 16px 18px; }
+    .cmp-cap__links { flex-direction: row; gap: 16px; }
+    .compare__tag { bottom: 8px; font-size: 11px; padding: 3px 8px; }
+    .compare__tag--before { left: 8px; } .compare__tag--after { right: 8px; }
+  }
+
+  /* wireframe gallery (thumbnails shared with the final carousel) */
+  .shots { display: grid; gap: 10px; min-width: 0; }
+  .shots__frame { margin: 0; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); background: var(--card); box-shadow: 0 18px 40px -28px rgb(0 0 0 / .35); animation: fade .3s var(--ease); }
+  .shots__frame :global(img) { display: block; width: 100%; height: auto; }
+  .shots__thumbs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+  .shots--wires { margin-top: 18px; }
+  .shots__thumb {
+    padding: 0; border-radius: 8px; overflow: hidden; cursor: pointer; background: var(--card);
+    border: 2px solid transparent; opacity: .6; transition: opacity .2s var(--ease), border-color .2s var(--ease), transform .2s var(--ease);
+  }
+  .shots__thumb:hover { opacity: 1; transform: translateY(-2px); }
+  .shots__thumb[aria-selected='true'] { opacity: 1; border-color: var(--kr-green); }
+  .shots__thumb :global(img) { display: block; width: 100%; height: auto; }
+  .compare__handle {
+    position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; background: var(--ink); transform: translateX(-1px); pointer-events: none;
+  }
+  .compare__handle span {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--ink); color: var(--bg); font-size: 16px;
+  }
+  .compare__range { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
+  .compare__range:focus-visible + .compare__handle span,
+  .compare:focus-within .compare__handle span { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* ---------- outcomes ---------- */
+  .status {
+    display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; align-items: baseline; margin-bottom: 22px;
+    background: var(--card); border: 1px solid var(--border); border-left: 3px solid var(--accent);
+    border-radius: var(--radius); padding: 22px 24px;
+  }
+  .status__dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); grid-row: 1 / 3; align-self: center; animation: pulse 2.4s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: .45; transform: scale(.82); } }
+  .status__label { font-size: 15px; font-weight: 500; }
+  .status__body { font-size: 14px; line-height: 1.6; color: var(--ink-soft); max-width: 62ch; }
+
+  .target { padding: 24px; border-radius: var(--radius); background: var(--card); border: 1px dashed color-mix(in oklab, var(--accent) 50%, var(--border)); }
+  .target__h { font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: #a8722a; margin-bottom: 8px; }
+  .target__line { font-size: 16px; line-height: 1.5; margin-bottom: 18px; max-width: 60ch; }
+  .target__bars { display: grid; gap: 10px; }
+  .target__row { display: grid; grid-template-columns: 170px 1fr; align-items: center; gap: 14px; font-size: 13px; color: var(--ink-soft); }
+  .target__bar { height: 22px; border-radius: 11px; display: block; position: relative; width: 0; transition: width 1.2s var(--ease); }
+  .target__bar--now { background: color-mix(in oklab, var(--ink) 18%, transparent); }
+  .target__bar--goal {
+    background: repeating-linear-gradient(-45deg, color-mix(in oklab, var(--kr-green) 70%, transparent) 0 6px, color-mix(in oklab, var(--kr-green) 45%, transparent) 6px 12px);
+  }
+  .target__bar em { position: absolute; left: calc(100% + 10px); top: 50%; transform: translateY(-50%); font-style: normal; font-weight: 500; color: #22683f; }
+  :global(.in-view) .target__bar--now { width: 100%; }
+  :global(.in-view) .target__bar--goal { width: 50%; transition-delay: .4s; }
+
+  .measures { margin-top: 34px; }
+  .measures__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .measures__list li { display: flex; gap: 12px; align-items: center; font-size: 15px; padding: 12px 16px; border-radius: 12px; background: var(--card); border: 1px solid var(--border); }
+  .measures__box { width: 16px; height: 16px; border-radius: 4px; border: 1.5px solid var(--ink-faint); flex: none; }
+  .measures__close { margin-top: 16px; font-size: 14px; color: var(--ink-soft); max-width: 62ch; }
+
+  .final {
+    margin-top: 48px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px;
+    padding: clamp(22px, 3vw, 36px); border-radius: var(--radius-lg);
+    background: color-mix(in oklab, var(--accent) 8%, var(--card)); border: 1px solid color-mix(in oklab, var(--accent) 25%, var(--border));
+  }
+  .final__h { font-family: var(--font-display); font-style: italic; font-size: clamp(24px, 3vw, 32px); line-height: 1.15; }
+
+  .final__copy { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; }
+  .final__copy .kr-links { margin: 0; }
+
+  .caro { min-width: 0; }
+  .caro__track {
+    list-style: none; margin: 0; padding: 0; display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
+    border-radius: var(--radius); scrollbar-width: none;
+  }
+  .caro__track::-webkit-scrollbar { display: none; }
+  .caro__track:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .caro__slide { flex: 0 0 100%; scroll-snap-align: start; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); background: var(--card); }
+  .caro__slide :global(img) { display: block; width: 100%; height: auto; }
+  .caro__bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 14px 0; }
+  .caro__cap { font-size: 15px; font-weight: 500; }
+  .caro__n { margin-left: 8px; font-size: 13px; font-weight: 400; color: var(--ink-soft); }
+  .caro__btns { display: flex; gap: 8px; }
+  .caro__btn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--border); background: var(--card); color: var(--ink); font-size: 17px; cursor: pointer; transition: background .2s var(--ease), color .2s var(--ease); }
+  .caro__btn:hover:not(:disabled) { background: var(--ink); color: var(--bg); }
+  .caro__btn:focus-visible, .caro__thumb:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .caro__btn:disabled { opacity: .35; cursor: default; }
+  .caro__thumbs { position: relative; display: flex; gap: 8px; overflow-x: auto; padding: 4px 0 14px; scrollbar-width: thin; }
+  .caro__thumb { flex: 0 0 clamp(84px, 10vw, 124px); }
+  .caro__thumb[aria-current='true'] { opacity: 1; border-color: var(--kr-green); }
+
+  /* ---------- future ---------- */
+  .future { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .future > :global(.reveal) { display: flex; }
+  .future__card { flex: 1; padding: 24px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--border); border-top: 3px solid var(--kr-teal); }
+  .future__n { font-size: 11px; color: var(--ink-faint); }
+  .future__t { font-size: 17px; font-weight: 500; margin: 6px 0 8px; }
+  .future__b { font-size: 14px; line-height: 1.6; color: var(--ink-soft); }
+
+  /* ---------- next ---------- */
+  .case__next-wrap { padding-bottom: 90px; }
+  .case__next {
+    display: block; text-decoration: none; border: 1px solid var(--border); border-left: 3px solid var(--accent);
+    border-radius: var(--radius); background: var(--card); padding: 28px;
+    transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+  }
+  .case__next:hover, .case__next:focus-visible { transform: translateY(-3px); box-shadow: 0 18px 34px -20px color-mix(in oklab, var(--accent) 90%, black); }
+  .case__next-label { display: block; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 8px; }
+  .case__next-title { display: block; font-family: var(--font-display); font-style: italic; font-size: 30px; line-height: 1; margin-bottom: 8px; }
+  .case__next-tag { display: block; font-size: 14px; color: var(--ink-soft); max-width: 44ch; }
+  .case__escape { margin-top: 20px; font-size: 13.5px; color: var(--ink-soft); }
+  .case__escape a { text-decoration: underline; text-underline-offset: 3px; }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 1100px) {
+  }
+  @media (max-width: 900px) {
+    .kr-hero__grid, .kr-two, .people, .steps, .comp { grid-template-columns: minmax(0, 1fr); }
+    .stack { max-width: 560px; }
+    .info__row, .types, .future { grid-template-columns: minmax(0, 1fr); }
+    .comp__list { grid-auto-flow: column; grid-auto-columns: max-content; overflow-x: auto; padding-bottom: 4px; }
+    .ia__app { grid-template-columns: minmax(0, 1fr); }
+    .ia__nav { flex-direction: row; overflow-x: auto; border-right: 0; border-bottom: 1px solid #e3e8ee; align-items: center; }
+    .ia__logo { padding: 0 10px 0 4px; }
+    .ia__tab { white-space: nowrap; }
+    .info__item + .info__item { border-left: 0; border-top: 1px solid var(--border); }
+    .info__art { padding: 18px 24px; }
+    .info__art :global(svg) { max-width: 420px; margin-inline: auto; }
+  }
+  @media (max-width: 640px) {
+    .kr-hero { padding-top: 92px; }
+    .case__section { padding: 52px var(--gutter); }
+    .target__row { grid-template-columns: 1fr; gap: 6px; }
+    .target__bar--goal em { left: auto; right: -46px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .status__dot { animation: none; }
+    .fig, .ia__children li { animation: none !important; }
+    .target__bar--now { width: 100%; }
+    .target__bar--goal { width: 50%; }
+    .hmw mark { background-size: 100% 100%; }
+  }
+</style>
+
+<script>
+  /** Arrow-key tabs: one pattern, used by competitors, IA and core steps. */
+  function wireTabs(root: HTMLElement | null, onChange?: (i: number) => void) {
+    if (!root || root.dataset.wired) return;
+    root.dataset.wired = '1';
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const select = (i: number, focus = false) => {
+      tabs.forEach((t, j) => {
+        const on = i === j;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        const panel = document.getElementById(t.getAttribute('aria-controls')!);
+        if (panel) panel.hidden = !on;
+      });
+      if (focus) tabs[i].focus();
+      onChange?.(i);
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(i));
+      t.addEventListener('keydown', (e) => {
+        const k = e.key;
+        if (!['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp', 'Home', 'End'].includes(k)) return;
+        e.preventDefault();
+        const n = tabs.length;
+        const next = k === 'Home' ? 0 : k === 'End' ? n - 1
+          : (i + (k === 'ArrowRight' || k === 'ArrowDown' ? 1 : -1) + n) % n;
+        select(next, true);
+      });
+    });
+  }
+
+  function initKairuu() {
+    if (!document.querySelector('.kr')) return;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Hero stack follows the pointer a little.
+    const stack = document.getElementById('krStack');
+    if (stack && !reduced && !stack.dataset.wired) {
+      stack.dataset.wired = '1';
+      stack.addEventListener('pointermove', (e) => {
+        const r = stack.getBoundingClientRect();
+        stack.style.setProperty('--mx', String(((e.clientX - r.left) / r.width - 0.5) * 2));
+        stack.style.setProperty('--my', String(((e.clientY - r.top) / r.height - 0.5) * 2));
+      });
+      stack.addEventListener('pointerleave', () => { stack.style.setProperty('--mx', '0'); stack.style.setProperty('--my', '0'); });
+    }
+
+    // Participants: pick a group.
+    const people = document.getElementById('krPeople');
+    if (people && !people.dataset.wired) {
+      people.dataset.wired = '1';
+      const btns = Array.from(people.querySelectorAll<HTMLButtonElement>('.people__btn'));
+      for (const b of btns) {
+        b.addEventListener('click', () => {
+          const kind = b.dataset.kind!;
+          const on = people.dataset.active !== kind;
+          people.dataset.active = on ? kind : 'all';
+          btns.forEach((x) => x.setAttribute('aria-pressed', String(on && x === b)));
+        });
+      }
+    }
+
+    wireTabs(document.getElementById('krComp'));
+    wireTabs(document.getElementById('krIA'));
+    wireTabs(document.getElementById('krSteps'));
+
+    // Lightboxes: the insights wall and the user flow.
+    for (const id of ['krWall', 'krFlow']) {
+      const open = document.getElementById(`${id}Open`);
+      const dialog = document.getElementById(`${id}Dialog`) as HTMLDialogElement | null;
+      if (!open || !dialog || open.dataset.wired) continue;
+      open.dataset.wired = '1';
+      open.addEventListener('click', () => dialog.showModal());
+      dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+    }
+
+    // Palette: copy a hex.
+    const palette = document.getElementById('krPalette');
+    if (palette && !palette.dataset.wired) {
+      palette.dataset.wired = '1';
+      for (const s of palette.querySelectorAll<HTMLButtonElement>('.swatch')) {
+        s.addEventListener('click', async () => {
+          const hex = s.dataset.hex!;
+          try { await navigator.clipboard.writeText(hex); } catch { /* clipboard blocked: still confirm the pick */ }
+          palette.querySelectorAll('.swatch').forEach((x) => x.setAttribute('aria-pressed', String(x === s)));
+          (window as any).__toast?.(`${hex} copied`);
+        });
+      }
+    }
+
+    // Type specimen weight.
+    const type = document.getElementById('krType');
+    const range = document.getElementById('krWeight') as HTMLInputElement | null;
+    const out = document.getElementById('krWeightOut');
+    if (type && range && out && !range.dataset.wired) {
+      range.dataset.wired = '1';
+      range.addEventListener('input', () => { type.style.setProperty('--w', range.value); out.textContent = range.value; });
+    }
+
+    // Before / after slider.
+    const compare = document.getElementById('krCompare');
+    const cr = compare?.querySelector<HTMLInputElement>('.compare__range');
+    if (compare && cr && !cr.dataset.wired) {
+      cr.dataset.wired = '1';
+      cr.addEventListener('input', () => compare.style.setProperty('--pos', `${cr.value}%`));
+    }
+
+    /** Screen pickers: show the matching data-screen frames, hide the rest. */
+    const pick = (tabsEl: Element | null, scope: Element | null) => {
+      if (!tabsEl || !scope || (tabsEl as HTMLElement).dataset.wired) return;
+      (tabsEl as HTMLElement).dataset.wired = '1';
+      const tabs = [...tabsEl.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+      const show = (t: HTMLButtonElement, focus = false) => {
+        tabs.forEach((x) => { const on = x === t; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; });
+        scope.querySelectorAll<HTMLElement>('[data-screen]:not([role="tab"])').forEach((f) => { f.hidden = f.dataset.screen !== t.dataset.screen; });
+        if (focus) t.focus();
+        // On narrow screens the chip row scrolls sideways; keep the picked one in view.
+        const row = t.parentElement;
+        if (row && row.scrollWidth > row.clientWidth) row.scrollTo({ left: t.offsetLeft - row.clientWidth / 2 + t.offsetWidth / 2, behavior: 'smooth' });
+      };
+      tabs.forEach((t, i) => {
+        t.addEventListener('click', () => show(t));
+        t.addEventListener('keydown', (e) => {
+          const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+          if (d) { e.preventDefault(); show(tabs[(i + d + tabs.length) % tabs.length], true); }
+        });
+      });
+    };
+    pick(document.getElementById('krCmpTabs'), compare?.parentElement ?? null);
+
+    // Final prototype carousel. Swiping is native scrolling; arrows and thumbnails scroll it too.
+    const caro = document.getElementById('krCaro');
+    const track = caro?.querySelector<HTMLElement>('.caro__track');
+    if (caro && track && !caro.dataset.wired) {
+      caro.dataset.wired = '1';
+      const thumbs = [...caro.querySelectorAll<HTMLButtonElement>('.caro__thumb')];
+      const slides = [...track.children] as HTMLElement[];
+      const strip = caro.querySelector<HTMLElement>('.caro__thumbs')!;
+      const btns = [...caro.querySelectorAll<HTMLButtonElement>('.caro__btn')];
+      const behavior: ScrollBehavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+      let at = 0;
+      const go = (i: number) => {
+        const n = Math.max(0, Math.min(slides.length - 1, i));
+        track.scrollTo({ left: slides[n].offsetLeft - slides[0].offsetLeft, behavior });
+      };
+      const sync = () => {
+        const n = Math.round(track.scrollLeft / (slides[1].offsetLeft - slides[0].offsetLeft));
+        btns[0].disabled = n === 0;
+        btns[1].disabled = n === slides.length - 1;
+        if (n === at) return;
+        at = n;
+        thumbs.forEach((t, i) => (i === n ? t.setAttribute('aria-current', 'true') : t.removeAttribute('aria-current')));
+        document.getElementById('krCaroLabel')!.textContent = thumbs[n].getAttribute('aria-label');
+        document.getElementById('krCaroN')!.textContent = String(n + 1);
+        strip.scrollTo({ left: thumbs[n].offsetLeft - strip.clientWidth / 2 + thumbs[n].offsetWidth / 2, behavior });
+      };
+      track.addEventListener('scroll', sync, { passive: true });
+      track.addEventListener('keydown', (e) => {
+        const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (d) { e.preventDefault(); go(at + d); }
+      });
+      btns.forEach((b) => b.addEventListener('click', () => go(at + Number(b.dataset.dir))));
+      thumbs.forEach((t, i) => t.addEventListener('click', () => go(i)));
+      sync();
+    }
+    const wiresEl = document.getElementById('krWires');
+    pick(wiresEl?.querySelector('.shots__thumbs') ?? null, wiresEl);
+  }
+
+  initKairuu();
+  document.addEventListener('astro:page-load', initKairuu);
+</script>

@@ -18,8 +18,8 @@ import { site, chapters } from '../data/site';
 
 const PEEK: Record<string, string> = {
   work: 'the problems and how i worked them out.',
-  about: 'oil paint, a stage, and the rooms i keep showing up in',
-  mural: 'a shared wall where every visitor leaves a colour. opening soon.',
+  about: 'oil painting, musical theatre, and the places i’ve called home.',
+  mural: 'a wall where every visitor leaves a color. opening soon.',
 };
 
 /** Each chapter re-tints the aura to its own three-colour chord. */
@@ -36,12 +36,11 @@ const AURA: Record<string, [string, string, string]> = {
 
     <h1 class="hero__title">
       hi, i’m {site.wordmark}.<br />
-      i design solutions that<br />
-      make lives easier.
+      <span class="hero__line">i design things that make people’s days easier.</span>
     </h1>
 
     <p class="hero__lead">
-      three ways in. take whichever one you came for.
+      three ways in. pick the one you came for.
     </p>
 
     <ul class="paths" id="paths">
@@ -111,6 +110,8 @@ const AURA: Record<string, [string, string, string]> = {
     margin-bottom: 22px;
     text-wrap: balance;
   }
+
+  .hero__line { display: block; text-wrap: balance; }
 
   .hero__lead {
     font-size: 14px;

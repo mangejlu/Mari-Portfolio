@@ -9,6 +9,7 @@ next: kairuu
 accent: '#6FB98F'
 aura: ['#BFE0C4', '#DCE9B8', '#A9D3C4']
 tags: ['data visualization', 'civic tech', '48-hour build']
+cover: bloom-map
 
 meta:
   type: UX/UI · Data product

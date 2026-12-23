@@ -52,6 +52,7 @@ const { title, sections, cta } = Astro.props;
       >{cta.label} ↗</a>
     ) : null}
   </div>
+  <span class="rail__progress" aria-hidden="true"></span>
 </div>
 
 <style>
@@ -81,6 +82,13 @@ const { title, sections, cta } = Astro.props;
     display: flex;
     align-items: center;
     gap: 18px;
+  }
+
+  /* How far through the read you are, along the rail's bottom edge. */
+  .rail__progress {
+    position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%;
+    background: var(--accent);
+    transform-origin: left; transform: scaleX(var(--read, 0));
   }
 
   .rail__home {
@@ -180,8 +188,15 @@ const { title, sections, cta } = Astro.props;
         let current: string | null = null;
         for (const [id] of links) if (seen.has(id)) { current = id; break; }
         for (const [id, a] of links) {
-          if (id === current) a.setAttribute('aria-current', 'true');
-          else a.removeAttribute('aria-current');
+          if (id === current) {
+            a.setAttribute('aria-current', 'true');
+            // Keep the current section visible when the list overflows.
+            const ul = a.closest('ul');
+            if (ul && ul.scrollWidth > ul.clientWidth) {
+              const left = a.offsetLeft - ul.clientWidth / 2 + a.offsetWidth / 2;
+              ul.scrollTo({ left, behavior: 'smooth' });
+            }
+          } else a.removeAttribute('aria-current');
         }
       },
       { rootMargin: '-15% 0px -55% 0px' },
@@ -191,6 +206,18 @@ const { title, sections, cta } = Astro.props;
       const section = document.getElementById(id);
       if (section) spy.observe(section);
     }
+
+    // Reading progress. One passive listener, written on the next frame.
+    let queued = false;
+    const update = () => {
+      queued = false;
+      const max = document.documentElement.scrollHeight - innerHeight;
+      rail.style.setProperty('--read', String(max > 0 ? Math.min(1, scrollY / max) : 0));
+    };
+    const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+    addEventListener('scroll', onScroll, { passive: true });
+    document.addEventListener('astro:before-swap', () => removeEventListener('scroll', onScroll), { once: true });
+    update();
   }
 
   initRail();

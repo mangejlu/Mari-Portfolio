@@ -31,5 +31,15 @@ export default defineConfig({
       subsets: ['latin'],
       fallbacks: ['ui-sans-serif', 'system-ui', 'sans-serif'],
     },
+    {
+      // Kairuu's interface face, for the live type specimen on its case study.
+      // Only that page renders <Font> for it, so nothing else downloads it.
+      provider: fontProviders.google(),
+      name: 'Nunito',
+      cssVariable: '--font-nunito',
+      weights: ['200 1000'],
+      subsets: ['latin'],
+      fallbacks: ['ui-rounded', 'system-ui', 'sans-serif'],
+    },
   ],
 });

@@ -1,6 +1,9 @@
-# mari-portfolio
+# Mari's portfolio
 
-Astro site rebuilt from `mari-final-prototype.html`.
+I'm Mariangel, a product designer and front-end developer. This is the code for
+my portfolio, with case studies on Kairuu, HAWK and BloomWatch and a bit about me.
+
+See it live: https://mari-portfolio-snowy.vercel.app
 
 ## Why Astro
 

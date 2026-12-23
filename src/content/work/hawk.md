@@ -8,6 +8,7 @@ next: bloomwatch
 accent: '#E8A33D'
 aura: ['#F6D9A4', '#EFC58E', '#E8DCC4']
 tags: ['enterprise', 'information architecture', 'built from scratch']
+cover: hawk-dashboard
 
 meta:
   type: UX/UI · Web app

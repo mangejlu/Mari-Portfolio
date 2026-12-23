@@ -14,7 +14,8 @@ import Shot from '../../components/case/Shot.astro';
 import DemoVideo from '../../components/case/DemoVideo.astro';
 
 export async function getStaticPaths() {
-  const entries = await getCollection('work');
+  // Kairuu has a bespoke page at src/pages/work/kairuu.astro.
+  const entries = (await getCollection('work')).filter((e) => e.id !== 'kairuu');
   return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
 }
 

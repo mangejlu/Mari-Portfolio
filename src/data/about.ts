@@ -14,7 +14,7 @@ export const bio = [
   `I started out in computer engineering. I still like the building part, but
    somewhere between a data structures class and my first user interview I
    worked out that I liked the part <em>before</em> the building a lot more.
-   The pivot took a couple of semesters, but I have no regrets.`,
+   Switching took a couple of semesters, and I haven’t regretted it once.`,
 ] as const;
 
 /**
@@ -59,10 +59,10 @@ export const pieces: Piece[] = [
     title: 'Places in my heart',
     places: [
       { place: 'Maturín, Venezuela', note: 'where I was born' },
-      { place: 'Ciudad del Carmen', note: 'grew up on a beautiful island south of Mexico' },
-      { place: 'Monterrey', note: 'senior year, software engineering at Tec de Monterrey' },
+      { place: 'Ciudad del Carmen', note: 'where I grew up, on an island in the south of Mexico' },
+      { place: 'Monterrey', note: 'where I live now, in my senior year of software engineering at Tec de Monterrey' },
     ],
-    body: 'And a few places in between, which is where I picked up the love for learning languages and new cultures.',
+    body: 'Plus a few places in between. That’s where I fell for learning languages and getting to know new cultures.',
   },
   {
     kind: 'photo',
@@ -71,8 +71,8 @@ export const pieces: Piece[] = [
     focus: 'center 55%',
     shape: 'tall',
     kicker: 'Hobby',
-    label: 'Travelling',
-    note: 'The hobby that keeps me curious and hungry for more.',
+    label: 'Traveling',
+    note: 'It keeps me curious, and every trip leaves me wanting the next one.',
   },
   {
     kind: 'photo',
@@ -82,7 +82,7 @@ export const pieces: Piece[] = [
     shape: 'wide',
     kicker: 'On stage',
     label: 'Musical theatre and dance',
-    note: 'My favourite form of human connection.',
+    note: 'Nothing connects me with people quite like it.',
   },
   {
     kind: 'note',
@@ -98,13 +98,13 @@ export const pieces: Piece[] = [
     shape: 'square',
     kicker: 'On canvas',
     label: 'Oil painting',
-    note: 'Visualizing my thoughts and dreams. My favorite way of relaxing.',
+    note: 'Where my thoughts and dreams end up, and my favorite way to relax.',
   },
   {
     kind: 'note',
     label: 'Social service',
     title: 'Geeky Minds',
-    body: 'A program founded by Engagement Foundation, getting girls from underdeveloped countries interested in the STEM careers nobody told them were an option.',
+    body: 'A program founded by Engagement Foundation that introduces girls in developing countries to STEM careers, often ones nobody had told them were an option.',
   },
   {
     kind: 'photo',
@@ -114,13 +114,13 @@ export const pieces: Piece[] = [
     shape: 'tall',
     kicker: 'Volunteering · 2024',
     label: 'World Summit of Nobel Peace Laureates',
-    note: 'Volunteer staff for the summit itself, Monterrey 2024.',
+    note: 'I was part of the volunteer staff at the summit in Monterrey.',
   },
   {
     kind: 'note',
     label: 'And more',
     title: 'Other volunteering',
-    body: 'A handful of other outreach and community projects that did not fit on one page.',
+    body: 'A handful of other outreach and community projects that didn’t fit on this page.',
   },
   {
     kind: 'note',

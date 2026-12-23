@@ -194,6 +194,22 @@ export const media = {
     "width": 1600,
     "height": 854
   },
+  "kairuu-dashboard": {
+    "variants": [
+      {
+        "file": "kairuu-dashboard-800.webp",
+        "width": 800,
+        "height": 427
+      },
+      {
+        "file": "kairuu-dashboard-1600.webp",
+        "width": 1600,
+        "height": 854
+      }
+    ],
+    "width": 1600,
+    "height": 854
+  },
   "kairuu-upload": {
     "variants": [
       {
@@ -203,6 +219,102 @@ export const media = {
       },
       {
         "file": "kairuu-upload-1600.webp",
+        "width": 1600,
+        "height": 854
+      }
+    ],
+    "width": 1600,
+    "height": 854
+  },
+  "kairuu-sorted": {
+    "variants": [
+      {
+        "file": "kairuu-sorted-800.webp",
+        "width": 800,
+        "height": 427
+      },
+      {
+        "file": "kairuu-sorted-1600.webp",
+        "width": 1600,
+        "height": 854
+      }
+    ],
+    "width": 1600,
+    "height": 854
+  },
+  "kairuu-documents": {
+    "variants": [
+      {
+        "file": "kairuu-documents-800.webp",
+        "width": 800,
+        "height": 427
+      },
+      {
+        "file": "kairuu-documents-1600.webp",
+        "width": 1600,
+        "height": 854
+      }
+    ],
+    "width": 1600,
+    "height": 854
+  },
+  "kairuu-create-type": {
+    "variants": [
+      {
+        "file": "kairuu-create-type-800.webp",
+        "width": 800,
+        "height": 427
+      },
+      {
+        "file": "kairuu-create-type-1600.webp",
+        "width": 1600,
+        "height": 854
+      }
+    ],
+    "width": 1600,
+    "height": 854
+  },
+  "kairuu-create-files": {
+    "variants": [
+      {
+        "file": "kairuu-create-files-800.webp",
+        "width": 800,
+        "height": 427
+      },
+      {
+        "file": "kairuu-create-files-1600.webp",
+        "width": 1600,
+        "height": 854
+      }
+    ],
+    "width": 1600,
+    "height": 854
+  },
+  "kairuu-create-settings": {
+    "variants": [
+      {
+        "file": "kairuu-create-settings-800.webp",
+        "width": 800,
+        "height": 427
+      },
+      {
+        "file": "kairuu-create-settings-1600.webp",
+        "width": 1600,
+        "height": 854
+      }
+    ],
+    "width": 1600,
+    "height": 854
+  },
+  "kairuu-create-review": {
+    "variants": [
+      {
+        "file": "kairuu-create-review-800.webp",
+        "width": 800,
+        "height": 427
+      },
+      {
+        "file": "kairuu-create-review-1600.webp",
         "width": 1600,
         "height": 854
       }
@@ -241,6 +353,454 @@ export const media = {
     ],
     "width": 1600,
     "height": 854
+  },
+  "kairuu-quiz": {
+    "variants": [
+      {
+        "file": "kairuu-quiz-800.webp",
+        "width": 800,
+        "height": 427
+      },
+      {
+        "file": "kairuu-quiz-1600.webp",
+        "width": 1600,
+        "height": 854
+      }
+    ],
+    "width": 1600,
+    "height": 854
+  },
+  "kairuu-flashcards": {
+    "variants": [
+      {
+        "file": "kairuu-flashcards-800.webp",
+        "width": 800,
+        "height": 427
+      },
+      {
+        "file": "kairuu-flashcards-1600.webp",
+        "width": 1600,
+        "height": 854
+      }
+    ],
+    "width": 1600,
+    "height": 854
+  },
+  "kairuu-video": {
+    "variants": [
+      {
+        "file": "kairuu-video-800.webp",
+        "width": 800,
+        "height": 427
+      },
+      {
+        "file": "kairuu-video-1600.webp",
+        "width": 1600,
+        "height": 854
+      }
+    ],
+    "width": 1600,
+    "height": 854
+  },
+  "kairuu-fix-meaning-before": {
+    "variants": [
+      {
+        "file": "kairuu-fix-meaning-before-800.webp",
+        "width": 800,
+        "height": 427
+      },
+      {
+        "file": "kairuu-fix-meaning-before-1600.webp",
+        "width": 1600,
+        "height": 854
+      }
+    ],
+    "width": 1600,
+    "height": 854
+  },
+  "kairuu-fix-meaning-after": {
+    "variants": [
+      {
+        "file": "kairuu-fix-meaning-after-800.webp",
+        "width": 800,
+        "height": 427
+      },
+      {
+        "file": "kairuu-fix-meaning-after-1600.webp",
+        "width": 1600,
+        "height": 854
+      }
+    ],
+    "width": 1600,
+    "height": 854
+  },
+  "kairuu-fix-options-before": {
+    "variants": [
+      {
+        "file": "kairuu-fix-options-before-800.webp",
+        "width": 800,
+        "height": 427
+      },
+      {
+        "file": "kairuu-fix-options-before-1600.webp",
+        "width": 1600,
+        "height": 854
+      }
+    ],
+    "width": 1600,
+    "height": 854
+  },
+  "kairuu-fix-options-after": {
+    "variants": [
+      {
+        "file": "kairuu-fix-options-after-800.webp",
+        "width": 800,
+        "height": 427
+      },
+      {
+        "file": "kairuu-fix-options-after-1600.webp",
+        "width": 1600,
+        "height": 854
+      }
+    ],
+    "width": 1600,
+    "height": 854
+  },
+  "kairuu-fix-preview-before": {
+    "variants": [
+      {
+        "file": "kairuu-fix-preview-before-800.webp",
+        "width": 800,
+        "height": 427
+      },
+      {
+        "file": "kairuu-fix-preview-before-1600.webp",
+        "width": 1600,
+        "height": 854
+      }
+    ],
+    "width": 1600,
+    "height": 854
+  },
+  "kairuu-fix-preview-after": {
+    "variants": [
+      {
+        "file": "kairuu-fix-preview-after-800.webp",
+        "width": 800,
+        "height": 427
+      },
+      {
+        "file": "kairuu-fix-preview-after-1600.webp",
+        "width": 1600,
+        "height": 854
+      }
+    ],
+    "width": 1600,
+    "height": 854
+  },
+  "kairuu-fix-upload-before": {
+    "variants": [
+      {
+        "file": "kairuu-fix-upload-before-800.webp",
+        "width": 800,
+        "height": 427
+      },
+      {
+        "file": "kairuu-fix-upload-before-1600.webp",
+        "width": 1600,
+        "height": 854
+      }
+    ],
+    "width": 1600,
+    "height": 854
+  },
+  "kairuu-fix-upload-after": {
+    "variants": [
+      {
+        "file": "kairuu-fix-upload-after-800.webp",
+        "width": 800,
+        "height": 427
+      },
+      {
+        "file": "kairuu-fix-upload-after-1600.webp",
+        "width": 1600,
+        "height": 854
+      }
+    ],
+    "width": 1600,
+    "height": 854
+  },
+  "kairuu-fix-edit-before": {
+    "variants": [
+      {
+        "file": "kairuu-fix-edit-before-800.webp",
+        "width": 800,
+        "height": 427
+      },
+      {
+        "file": "kairuu-fix-edit-before-1600.webp",
+        "width": 1600,
+        "height": 854
+      }
+    ],
+    "width": 1600,
+    "height": 854
+  },
+  "kairuu-fix-edit-after": {
+    "variants": [
+      {
+        "file": "kairuu-fix-edit-after-800.webp",
+        "width": 800,
+        "height": 427
+      },
+      {
+        "file": "kairuu-fix-edit-after-1600.webp",
+        "width": 1600,
+        "height": 854
+      }
+    ],
+    "width": 1600,
+    "height": 854
+  },
+  "kairuu-wire-dashboard": {
+    "variants": [
+      {
+        "file": "kairuu-wire-dashboard-800.webp",
+        "width": 800,
+        "height": 500
+      },
+      {
+        "file": "kairuu-wire-dashboard-1600.webp",
+        "width": 1600,
+        "height": 1000
+      }
+    ],
+    "width": 1600,
+    "height": 1000
+  },
+  "kairuu-wire-upload": {
+    "variants": [
+      {
+        "file": "kairuu-wire-upload-800.webp",
+        "width": 800,
+        "height": 500
+      },
+      {
+        "file": "kairuu-wire-upload-1600.webp",
+        "width": 1600,
+        "height": 1000
+      }
+    ],
+    "width": 1600,
+    "height": 1000
+  },
+  "kairuu-wire-generate": {
+    "variants": [
+      {
+        "file": "kairuu-wire-generate-800.webp",
+        "width": 800,
+        "height": 500
+      },
+      {
+        "file": "kairuu-wire-generate-1600.webp",
+        "width": 1600,
+        "height": 1000
+      }
+    ],
+    "width": 1600,
+    "height": 1000
+  },
+  "kairuu-wire-library": {
+    "variants": [
+      {
+        "file": "kairuu-wire-library-800.webp",
+        "width": 800,
+        "height": 500
+      },
+      {
+        "file": "kairuu-wire-library-1600.webp",
+        "width": 1600,
+        "height": 1000
+      }
+    ],
+    "width": 1600,
+    "height": 1000
+  },
+  "kairuu-wire-resource": {
+    "variants": [
+      {
+        "file": "kairuu-wire-resource-800.webp",
+        "width": 800,
+        "height": 500
+      },
+      {
+        "file": "kairuu-wire-resource-1600.webp",
+        "width": 1600,
+        "height": 1000
+      }
+    ],
+    "width": 1600,
+    "height": 1000
+  },
+  "kairuu-insights-wall": {
+    "variants": [
+      {
+        "file": "kairuu-insights-wall-800.webp",
+        "width": 800,
+        "height": 617
+      },
+      {
+        "file": "kairuu-insights-wall-1600.webp",
+        "width": 1600,
+        "height": 1233
+      }
+    ],
+    "width": 1600,
+    "height": 1233
+  },
+  "kairuu-persona-teacher": {
+    "variants": [
+      {
+        "file": "kairuu-persona-teacher-800.webp",
+        "width": 800,
+        "height": 450
+      },
+      {
+        "file": "kairuu-persona-teacher-1600.webp",
+        "width": 1600,
+        "height": 900
+      }
+    ],
+    "width": 1600,
+    "height": 900
+  },
+  "kairuu-persona-tutor": {
+    "variants": [
+      {
+        "file": "kairuu-persona-tutor-800.webp",
+        "width": 800,
+        "height": 450
+      },
+      {
+        "file": "kairuu-persona-tutor-1600.webp",
+        "width": 1600,
+        "height": 900
+      }
+    ],
+    "width": 1600,
+    "height": 900
+  },
+  "kairuu-persona-students": {
+    "variants": [
+      {
+        "file": "kairuu-persona-students-800.webp",
+        "width": 800,
+        "height": 533
+      },
+      {
+        "file": "kairuu-persona-students-1600.webp",
+        "width": 1600,
+        "height": 1067
+      }
+    ],
+    "width": 1600,
+    "height": 1067
+  },
+  "kairuu-flow": {
+    "variants": [
+      {
+        "file": "kairuu-flow-800.webp",
+        "width": 800,
+        "height": 300
+      },
+      {
+        "file": "kairuu-flow-1600.webp",
+        "width": 1600,
+        "height": 601
+      }
+    ],
+    "width": 1600,
+    "height": 601
+  },
+  "kairuu-competitor-formswrite": {
+    "variants": [
+      {
+        "file": "kairuu-competitor-formswrite-800.webp",
+        "width": 800,
+        "height": 449
+      },
+      {
+        "file": "kairuu-competitor-formswrite-1600.webp",
+        "width": 1600,
+        "height": 899
+      }
+    ],
+    "width": 1600,
+    "height": 899
+  },
+  "kairuu-competitor-google-drive": {
+    "variants": [
+      {
+        "file": "kairuu-competitor-google-drive-800.webp",
+        "width": 800,
+        "height": 451
+      },
+      {
+        "file": "kairuu-competitor-google-drive-1600.webp",
+        "width": 1600,
+        "height": 902
+      }
+    ],
+    "width": 1600,
+    "height": 902
+  },
+  "kairuu-competitor-notion": {
+    "variants": [
+      {
+        "file": "kairuu-competitor-notion-800.webp",
+        "width": 800,
+        "height": 410
+      },
+      {
+        "file": "kairuu-competitor-notion-1600.webp",
+        "width": 1600,
+        "height": 820
+      }
+    ],
+    "width": 1600,
+    "height": 820
+  },
+  "kairuu-competitor-raindrop": {
+    "variants": [
+      {
+        "file": "kairuu-competitor-raindrop-800.webp",
+        "width": 800,
+        "height": 410
+      },
+      {
+        "file": "kairuu-competitor-raindrop-1600.webp",
+        "width": 1600,
+        "height": 820
+      }
+    ],
+    "width": 1600,
+    "height": 820
+  },
+  "kairuu-competitor-thedrive": {
+    "variants": [
+      {
+        "file": "kairuu-competitor-thedrive-800.webp",
+        "width": 800,
+        "height": 410
+      },
+      {
+        "file": "kairuu-competitor-thedrive-1600.webp",
+        "width": 1600,
+        "height": 820
+      }
+    ],
+    "width": 1600,
+    "height": 820
   },
   "about-nobel": {
     "variants": [

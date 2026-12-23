@@ -60,7 +60,7 @@ x.fillText('mari.', PAD, 116);
 
 x.font = `italic 500 58px ${disp}`;
 let y = 288;
-for (const l of ['hi, i’m mari.', 'i design solutions that', 'make lives easier.']) {
+for (const l of ['hi, i’m mari.', 'i design things that make', 'people’s days easier.']) {
   x.fillText(l, PAD, y); y += 76;
 }
 

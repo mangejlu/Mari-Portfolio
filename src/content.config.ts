@@ -58,6 +58,8 @@ const work = defineCollection({
     }),
 
     tags: z.array(z.string()),
+    /** A media name (src/data/media.ts) previewed on the work list. */
+    cover: z.string().optional(),
     /** Optional: only include numbers that actually carry meaning. */
     stats: z.array(stat).max(4).optional(),
 

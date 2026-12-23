@@ -52,13 +52,14 @@ const auraStyle = aura
     <meta property="og:image" content={new URL('/og.png', Astro.site)} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="mari. i design solutions that make lives easier." />
+    <meta property="og:image:alt" content="mari. i design things that make people’s days easier." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#FFF8EF" />
     <link rel="canonical" href={canonical} />
 
     <Font cssVariable="--font-display" preload />
     <Font cssVariable="--font-body" preload />
+    <slot name="head" />
 
     <ClientRouter />
   </head>
