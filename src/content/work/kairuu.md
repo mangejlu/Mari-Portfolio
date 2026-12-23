@@ -8,7 +8,7 @@ summary: >-
   An AI-assisted educational platform that brings document organization and
   learning resource creation into one place, built with a five-person
   university startup team.
-order: 3
+order: 1
 accent: '#5A5FCF'
 aura: ['#C9CBEF', '#B9D9CB', '#DAD3F0']
 tags: ['AI', 'UX/UI', 'visual identity']

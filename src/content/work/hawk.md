@@ -3,8 +3,8 @@ title: HAWK
 tagline: Where risk is seen coming.
 summary: >-
   FEMSA ran its audits in Archer, a system that technically solved every problem but   failed as an experience. HAWK rebuilds the audit as a living case file.
-order: 1
-next: bloomwatch
+order: 3
+next: kairuu
 accent: '#E8A33D'
 aura: ['#F6D9A4', '#EFC58E', '#E8DCC4']
 tags: ['enterprise', 'information architecture', 'built from scratch']

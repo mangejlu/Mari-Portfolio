@@ -260,7 +260,7 @@ const secondaryLinks = d.links?.slice(1) ?? [];
       <section class="shell case__section case__next-wrap">
         {next ? (
           <a class="case__next" href={`/work/${next.id}/`} data-cursor="keep going" data-wash={next.data.accent} style={`--accent:${next.data.accent}`}>
-            <span class="case__next-label">Next case study</span>
+            <span class="case__next-label">{next.data.order < d.order ? "Back to the start · case study 01" : "Next case study"}</span>
             <span class="case__next-title">{next.data.title}</span>
             <span class="case__next-tag">{next.data.tagline}</span>
           </a>

@@ -63,7 +63,7 @@ const compShots: MediaName[] = [
 
 const entry = (await getEntry('work', 'kairuu'))!;
 const d = entry.data;
-const next = await getEntry('work', 'hawk');
+const next = await getEntry('work', 'bloomwatch');
 
 const sections = [
   { id: 'overview', label: 'Overview' },
@@ -699,7 +699,7 @@ const flow = media['kairuu-flow'];
       <section class="shell case__section case__next-wrap">
         {next ? (
           <a class="case__next" href={`/work/${next.id}/`} data-cursor="keep going" data-wash={next.data.accent} style={`--accent:${next.data.accent}`}>
-            <span class="case__next-label">Back to the start · case study 01</span>
+            <span class="case__next-label">Next case study</span>
             <span class="case__next-title">{next.data.title}</span>
             <span class="case__next-tag">{next.data.tagline}</span>
           </a>
